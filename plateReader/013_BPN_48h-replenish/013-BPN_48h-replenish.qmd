@@ -164,8 +164,12 @@ summary_A_df <- df_A %>%
     )
 ```
 
-# Data Visualization
+```{r}
+# Make df form single replicate where of B. subtilis monoculture that did not get contaminated (Well A9 on 96-well-plate)
+BS_clean <- read.csv("df_before-dilution.csv") %>% filter(well == "A...9")
+```
 
+# Data Visualization
 ::: panel-tabset
 ## OD$_{600}$
 
@@ -176,6 +180,23 @@ summary_A_df <- df_A %>%
 #| lightbox:
 #|   group: tab
 
+OD_b <- summary_A_df %>% 
+  filter(wavelength %in% c("OD600")) %>% 
+  ggplot() +
+  geom_line(aes(x = time, y = mean_value, color = condition)) + 
+  geom_point(aes(x = time, y = mean_value, color = condition)) + 
+  geom_errorbar(aes(x = time, y = mean_value, color = condition,
+                    ymin = mean_value - se, ymax = mean_value + se),
+                width = 0.5) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "OD600"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
+  theme_classic() +
+  labs(y = "RFP", x = "time [h]")
+
+OD_b
+```
+
+```{r}
 OD <- summary_A_df %>% 
   filter(wavelength %in% c("OD600")) %>% 
   ggplot(aes(x = time, y = mean_value, color = condition)) +
@@ -210,9 +231,32 @@ GFP
 ```
 
 ## RFP
-
 ```{r}
 #| output: true
+#| label: RFP_b
+#| fig-cap: RFP of all conditions before media replenishment with single 
+#| lightbox:
+#|   group: tab
+
+RFP_b <- summary_A_df %>% 
+  filter(wavelength %in% c("RFP90")) %>% 
+  ggplot() +
+  geom_line(aes(x = time, y = mean_value, color = condition)) + 
+  geom_point(aes(x = time, y = mean_value, color = condition)) + 
+  geom_errorbar(aes(x = time, y = mean_value, color = condition,
+                    ymin = mean_value - se, ymax = mean_value + se),
+                width = 0.5) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "RFP90"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
+  theme_classic() +
+  labs(y = "RFP", x = "time [h]")
+
+RFP_b
+```
+:::
+
+```{r}
+#| output: false
 #| label: RFP
 #| fig-cap: RFP of all conditions before media replenishment
 #| lightbox:
@@ -229,7 +273,27 @@ RFP <- summary_A_df %>%
 
 RFP
 ```
-:::
+```{r}
+RFP_b <- summary_A_df %>% 
+  filter(wavelength == "RFP90") %>% 
+  ggplot() +
+  geom_line(aes(x = time, y = mean_value, color = condition,
+                linetype = "Dataset A")) +
+  geom_point(aes(x = time, y = mean_value, color = condition)) + 
+  geom_errorbar(aes(x = time, y = mean_value, color = condition,
+                    ymin = mean_value - se, ymax = mean_value + se),
+                width = 0.5) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "RFP90"),
+            aes(x = time, y = value, color = condition,
+                linetype = "My custom label")) +
+  scale_linetype_manual(
+    name   = NULL,   # or e.g. "Dataset"
+    values = c("Dataset A" = "solid",
+               "My custom label" = "dashed")
+  ) +
+  theme_classic() +
+  labs(y = "RFP", x = "time [h]")
+```
 
 ```{r}
 #| output: true
@@ -238,4 +302,5 @@ RFP
 OD
 GFP
 RFP
+RFP_b
 ```

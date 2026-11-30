@@ -163,10 +163,10 @@ GFP_f <- df_sum_fractal %>%
 GFP_f
 ```
 
-### Interactive Plot
+### Interactive Plot GFP
 ```{r}
 d <- df_sum_fractal %>%
-  filter(ch == "G", condition %in% c("P", "BP", "BPN")) %>%
+  filter(ch == "G", condition %in% c("P", "BP", "BPN", "PN")) %>%
   mutate(group = paste(condition, fractal, sep = "_"))
 
 plot_ly(
@@ -192,7 +192,7 @@ library(crosstalk)
 
 # 1. Data: one row per point, plus a combined group for coloring
 d <- df_combined %>%
-  filter(ch == "G", condition %in% c("P", "BP", "BPN")) %>%
+  filter(ch == "G", condition %in% c("P", "BP", "BPN", "PN", "B")) %>%
   mutate(
     fractal = factor(fractal),
     group   = paste(condition, fractal, sep = "_")
@@ -200,7 +200,7 @@ d <- df_combined %>%
 
 # 2. Nested palette: one hue per condition, shades per fractal
 #    (mimics what ggnested does)
-base <- c(P = "#1b9e77", BP = "#d95f02", BPN = "#7570b3")
+base <- c(P = "#1b9e77", BP = "#d95f02", BPN = "#7570b3", PN = "#a9b370", B = "#b75b5b")
 n_fr <- nlevels(d$fractal)
 
 pal <- unlist(lapply(names(base), function(cn) {
@@ -224,6 +224,81 @@ p <- plot_ly(
   layout(
     xaxis = list(title = "time [d]"),
     yaxis = list(title = "GFP"),
+    legend = list(title = list(text = "condition_fractal"))
+  )
+
+# 5. Checkboxes next to the plot
+bscols(
+  widths = c(2, 10),
+  list(
+    filter_checkbox("cond", "Condition", sd, ~condition, inline = FALSE),
+    filter_checkbox("frac", "Fractal",   sd, ~fractal,   inline = FALSE)
+  ),
+  p
+)
+```
+
+### Interactive Plot RFP
+```{r}
+e <- df_sum_fractal %>%
+  filter(ch == "R", condition %in% c("B", "BP", "BPN", "P", "BN")) %>%
+  mutate(group = paste(condition, fractal, sep = "_"))
+
+plot_ly(
+  e,
+  x = ~time, y = ~mean,
+  color = ~group,
+  type = "scatter", mode = "lines+markers",
+  error_y = ~list(array = sem, thickness = 1, width = 4)
+) %>%
+  layout(
+    xaxis = list(title = "time [d]"),
+    yaxis = list(title = "GFP"),
+    legend = list(title = list(text = "condition_fractal"))
+  )
+```
+
+```{r}
+#| output: true
+#| label: interact2
+#| fig-cap: Interactive plot of fluorescence intensity of all conditions per levels of fractal complexity.
+
+library(crosstalk)
+
+# 1. Data: one row per point, plus a combined group for coloring
+d <- df_combined %>%
+  filter(ch == "R", condition %in% c("B", "BP", "BPN", "BN")) %>%
+  mutate(
+    fractal = factor(fractal),
+    group   = paste(condition, fractal, sep = "_")
+  )
+
+# 2. Nested palette: one hue per condition, shades per fractal
+#    (mimics what ggnested does)
+base <- c(BP = "#d95f02", BPN = "#7570b3", BN = "#a9b370", B = "#b75b5b")
+n_fr <- nlevels(d$fractal)
+
+pal <- unlist(lapply(names(base), function(cn) {
+  cols <- colorRampPalette(c(base[[cn]], "white"))(n_fr + 2)[1:n_fr]
+  setNames(cols, paste(cn, levels(d$fractal), sep = "_"))
+}))
+
+# 3. Shared data for the checkboxes
+sd <- SharedData$new(d)
+
+# 4. Plot (plot_ly is more reliable with crosstalk than ggplotly)
+p <- plot_ly(
+  sd,
+  x = ~time, y = ~mean,
+  color = ~group, colors = pal,
+  type = "scatter", mode = "lines+markers",
+  error_y = ~list(array = sem, thickness = 1, width = 4),
+  text = ~paste0("condition: ", condition, "<br>fractal: ", fractal),
+  hoverinfo = "text+x+y"
+) %>%
+  layout(
+    xaxis = list(title = "time [d]"),
+    yaxis = list(title = "RFP"),
     legend = list(title = list(text = "condition_fractal"))
   )
 
