@@ -33,6 +33,9 @@ library(ggtext)
 #library(RColorBrewer)
 #library(growthcurver)
 #library(data.table)
+library(broom)
+library(knitr)
+library(dplyr)
 ```
 
 Process function for excel raw data from Tecan Spark plate reader (Toxic Lab):
@@ -101,7 +104,7 @@ process_plate <- function(file_path) {
 **Apply to all files and concatenate.**
 
 ```{r}
-#| echo: true
+#| output: false
 #| code-fold: false
 
 files <- list.files(pattern = "^013-.*\\.xlsx$", recursive = TRUE)
@@ -136,14 +139,14 @@ df_B$time <- as.numeric(
   difftime(df_B$datetime, df_B$datetime[1], units = "hours") )
 ```
 
-Write to `.csv`.
+**Write to `.csv`.**
 
 ```{r}
 write.csv(df_A, "df_before-dilution.csv", row.names = FALSE)
 #all_data <- read.csv ("all_data.csv") # Import CSV
 ```
 
-Calculate summary statistics.
+**Calculate summary statistics.**
 
 ```{r}
 #| output: true
@@ -171,11 +174,12 @@ BS_clean <- read.csv("df_before-dilution.csv") %>% filter(well == "A...9")
 
 # Data Visualization
 ::: panel-tabset
-## OD$_{600}$
+
+## OD
 
 ```{r}
 #| output: true
-#| label: OD
+#| label: fig-OD
 #| fig-cap: OD$_{600}$ of all conditions before dilution/media replenishment.
 #| lightbox:
 #|   group: tab
@@ -213,7 +217,7 @@ OD
 
 ```{r}
 #| output: true
-#| label: GFP
+#| label: fig-GFP
 #| fig-cap: GFP of all conditions before media replenishment
 #| lightbox:
 #|   group: tab
@@ -231,9 +235,10 @@ GFP
 ```
 
 ## RFP
+
 ```{r}
 #| output: true
-#| label: RFP_b
+#| label: fig-RFP_b
 #| fig-cap: RFP of all conditions before media replenishment with single 
 #| lightbox:
 #|   group: tab
@@ -255,6 +260,89 @@ RFP_b
 ```
 :::
 
+## Fluorescence per OD regression fit
+
+### RFP per OD
+
+```{r}
+#| output: true
+#| label: fig-od_per_RFP
+#| fig-cap: "**RFP fluorescence per OD$_{600}$ for *B. subtilis* monoculture** calculated from stationary phase data (day 4-8). Only values from stationary growth phase were used to fit the linear regression." 
+
+# Pivot wider to make OD and fluorescence measurements separate columns
+od_per_fluo <- summary_A_df %>%
+  pivot_wider(
+    id_cols     = c(condition, time),
+    names_from  = wavelength,
+    values_from = c(mean_value, se)
+  )
+
+# Calculated regression fit values 
+df_B <- od_per_fluo %>% filter(condition == "B") # Clean dataset with only stationary phase values
+fit_B <- lm(mean_value_OD600 ~ mean_value_RFP90, data = df_B) # Linear regression fit
+r2_B  <- summary(fit_B)$r.squared # R² value
+b0_B  <- unname(coef(fit_B)[1]) # 
+
+# Plotting OD over fluorescence with linear regression fit
+od_per_fluo %>%
+  filter(condition == "B", between(time, 60, 200)) %>%
+  ggplot(aes(x = mean_value_RFP90, y = mean_value_OD600)) +
+  geom_errorbar(aes(ymin = mean_value_OD600 - se_OD600,
+                    ymax = mean_value_OD600 + se_OD600), width = 0) +
+  geom_errorbarh(aes(xmin = mean_value_RFP90 - se_RFP90,
+                     xmax = mean_value_RFP90 + se_RFP90), height = 0) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE, fullrange = TRUE) +
+  #expand_limits(x = 0, y = min(0, b0)) +
+  annotate("text", x = -Inf, y = Inf, hjust = -0.1, vjust = 1.5, label = sprintf("y = %.3g + %.3g x\nR² = %.3f", b0_B, coef(fit_B)[2], r2_B)) +
+  labs(x = "RFP (mean)", y = "OD600 (mean)") +
+  theme_classic()
+```
+
+```{r}
+#| output: true
+#| label: tbl-lm_RFP
+#| tbl-cap: Linear regression results for OD$_{600}$ per GFP fluorescence of *B. subtilis* 48h media replenishment fitted form @fig-od_per_RFP
+
+broom::tidy(fit_B) |> knitr::kable() # Regression output formatted as table
+```
+
+### GFP per OD
+
+```{r}
+#| output: true
+#| label: fig-od_per_GFP
+#| fig-cap: GFP fluorescence per OD$_{600}$ for *P. putida* monoculture calculated from stationary phase data (day 2-12) 
+
+# Calculated regression fit values 
+df_P <- od_per_fluo %>% filter(condition == "P")
+fit_P <- lm(mean_value_OD600 ~ mean_value_GFP70, data = df_P)
+r2_P  <- summary(fit_P)$r.squared
+b0_P  <- unname(coef(fit_P)[1])
+
+# Plotting OD over fluorescence with linear regression fit
+od_per_fluo %>%
+  filter(condition == "P", between(time, 10, 300)) %>%
+  ggplot(aes(x = mean_value_GFP70, y = mean_value_OD600)) +
+  geom_errorbar(aes(ymin = mean_value_OD600 - se_OD600,
+                    ymax = mean_value_OD600 + se_OD600), width = 0) +
+  geom_errorbarh(aes(xmin = mean_value_GFP70 - se_GFP70,
+                     xmax = mean_value_GFP70 + se_GFP70), height = 0) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE, fullrange = TRUE) +
+  annotate("text", x = -Inf, y = Inf, hjust = -0.1, vjust = 1.5, label = sprintf("y = %.3g + %.3g x\nR² = %.3f", b0_P, coef(fit_P)[2], r2_P)) +
+  labs(x = "GFP (mean)", y = "OD600 (mean)") +
+  theme_classic()
+```
+
+```{r}
+#| output: true
+#| label: tbl-lm_GFP
+#| tbl-cap: Linear regression results for OD$_{600}$ per GFP fluorescence of *P. putdia* 48h media replenishment fitted form @fig-od_per_GFP
+
+broom::tidy(fit_P) |> knitr::kable() # Regression output formatted as table
+```
+
 ```{r}
 #| output: false
 #| label: RFP
@@ -273,6 +361,7 @@ RFP <- summary_A_df %>%
 
 RFP
 ```
+
 ```{r}
 RFP_b <- summary_A_df %>% 
   filter(wavelength == "RFP90") %>% 

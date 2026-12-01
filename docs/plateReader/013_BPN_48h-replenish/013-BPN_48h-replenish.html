@@ -368,7 +368,14 @@ window.Quarto = {
   <ul>
   <li><a href="#short-description" id="toc-short-description" class="nav-link active" data-scroll-target="#short-description">Short description</a></li>
   <li><a href="#data-import-and-processing" id="toc-data-import-and-processing" class="nav-link" data-scroll-target="#data-import-and-processing">Data import and processing</a></li>
-  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a></li>
+  <li><a href="#data-visualization" id="toc-data-visualization" class="nav-link" data-scroll-target="#data-visualization">Data Visualization</a>
+  <ul class="collapse">
+  <li><a href="#fluorescence-per-od-regression-fit" id="toc-fluorescence-per-od-regression-fit" class="nav-link" data-scroll-target="#fluorescence-per-od-regression-fit">Fluorescence per OD regression fit</a>
+  <ul class="collapse">
+  <li><a href="#rfp-per-od" id="toc-rfp-per-od" class="nav-link" data-scroll-target="#rfp-per-od">RFP per OD</a></li>
+  <li><a href="#gfp-per-od" id="toc-gfp-per-od" class="nav-link" data-scroll-target="#gfp-per-od">GFP per OD</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -460,34 +467,26 @@ window.Quarto = {
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Apply to all files and concatenate.</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>files <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="at">pattern =</span> <span class="st">"^013-.*</span><span class="sc">\\</span><span class="st">.xlsx$"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>all_data <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="fu">lapply</span>(files, process_plate))</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># all_data &lt;- docall(rbind(lapply(files, process_plate)))</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># elapsed time in hours (first value = 0)</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>all_data<span class="sc">$</span>time <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">difftime</span>(all_data<span class="sc">$</span>datetime, all_data<span class="sc">$</span>datetime[<span class="dv">1</span>], <span class="at">units =</span> <span class="st">"hours"</span>) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <p>Apply to only the ‘A’ or ‘B’ files independently, to produce dataset before/after media replenishment for each timepoint.</p>
-<p>Write to <code>.csv</code>.</p>
-<p>Calculate summary statistics.</p>
+<p><strong>Write to <code>.csv</code>.</strong></p>
+<p><strong>Calculate summary statistics.</strong></p>
 </section>
 <section id="data-visualization" class="level1">
 <h1>Data Visualization</h1>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">OD<span class="math inline">\(_{600}\)</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">GFP</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">RFP</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">OD</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">GFP</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">RFP</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="013-BPN_48h-replenish_files/figure-html/OD-1.png" class="lightbox" data-gallery="tab" title="OD_{600} of all conditions before dilution/media replenishment."><img src="013-BPN_48h-replenish_files/figure-html/OD-1.png" class="img-fluid figure-img" width="672" alt="OD_{600} of all conditions before dilution/media replenishment."></a></p>
-<figcaption>OD<span class="math inline">\(_{600}\)</span> of all conditions before dilution/media replenishment.</figcaption>
+<div id="fig-OD" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-OD-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="013-BPN_48h-replenish_files/figure-html/fig-OD-1.png" class="lightbox" data-gallery="tab" title="Figure&nbsp;1: OD_{600} of all conditions before dilution/media replenishment."><img src="013-BPN_48h-replenish_files/figure-html/fig-OD-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-OD-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: OD<span class="math inline">\(_{600}\)</span> of all conditions before dilution/media replenishment.
+</figcaption>
 </figure>
 </div>
 </div>
@@ -496,10 +495,14 @@ window.Quarto = {
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="013-BPN_48h-replenish_files/figure-html/GFP-1.png" class="lightbox" data-gallery="tab" title="GFP of all conditions before media replenishment"><img src="013-BPN_48h-replenish_files/figure-html/GFP-1.png" class="img-fluid figure-img" width="672" alt="GFP of all conditions before media replenishment"></a></p>
-<figcaption>GFP of all conditions before media replenishment</figcaption>
+<div id="fig-GFP" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="013-BPN_48h-replenish_files/figure-html/fig-GFP-1.png" class="lightbox" data-gallery="tab" title="Figure&nbsp;2: GFP of all conditions before media replenishment"><img src="013-BPN_48h-replenish_files/figure-html/fig-GFP-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: GFP of all conditions before media replenishment
+</figcaption>
 </figure>
 </div>
 </div>
@@ -508,15 +511,134 @@ window.Quarto = {
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="013-BPN_48h-replenish_files/figure-html/RFP_b-1.png" class="lightbox" data-gallery="tab" title="RFP of all conditions before media replenishment with single"><img src="013-BPN_48h-replenish_files/figure-html/RFP_b-1.png" class="img-fluid figure-img" width="672" alt="RFP of all conditions before media replenishment with single"></a></p>
-<figcaption>RFP of all conditions before media replenishment with single</figcaption>
+<div id="fig-RFP_b" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-RFP_b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="013-BPN_48h-replenish_files/figure-html/fig-RFP_b-1.png" class="lightbox" data-gallery="tab" title="Figure&nbsp;3: RFP of all conditions before media replenishment with single"><img src="013-BPN_48h-replenish_files/figure-html/fig-RFP_b-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-RFP_b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: RFP of all conditions before media replenishment with single
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
 </div>
+</div>
+</div>
+<section id="fluorescence-per-od-regression-fit" class="level2">
+<h2 class="anchored" data-anchor-id="fluorescence-per-od-regression-fit">Fluorescence per OD regression fit</h2>
+<section id="rfp-per-od" class="level3">
+<h3 class="anchored" data-anchor-id="rfp-per-od">RFP per OD</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-od_per_RFP" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-od_per_RFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="013-BPN_48h-replenish_files/figure-html/fig-od_per_RFP-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: RFP fluorescence per OD_{600} for B. subtilis monoculture calculated from stationary phase data (day 4-8). Only values from stationary growth phase were used to fit the linear regression."><img src="013-BPN_48h-replenish_files/figure-html/fig-od_per_RFP-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-od_per_RFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: <strong>RFP fluorescence per OD<span class="math inline">\(_{600}\)</span> for <em>B. subtilis</em> monoculture</strong> calculated from stationary phase data (day 4-8). Only values from stationary growth phase were used to fit the linear regression.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-lm_RFP" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lm_RFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Linear regression results for OD<span class="math inline">\(_{600}\)</span> per GFP fluorescence of <em>B. subtilis</em> 48h media replenishment fitted form <a href="#fig-od_per_RFP" class="quarto-xref">Figure&nbsp;4</a>
+</figcaption>
+<div aria-describedby="tbl-lm_RFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">term</th>
+<th style="text-align: right;">estimate</th>
+<th style="text-align: right;">std.error</th>
+<th style="text-align: right;">statistic</th>
+<th style="text-align: right;">p.value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">1.0028335</td>
+<td style="text-align: right;">0.4174825</td>
+<td style="text-align: right;">2.4020972</td>
+<td style="text-align: right;">0.0614612</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mean_value_RFP90</td>
+<td style="text-align: right;">-0.0000026</td>
+<td style="text-align: right;">0.0000250</td>
+<td style="text-align: right;">-0.1036594</td>
+<td style="text-align: right;">0.9214691</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="gfp-per-od" class="level3">
+<h3 class="anchored" data-anchor-id="gfp-per-od">GFP per OD</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-od_per_GFP" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-od_per_GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="013-BPN_48h-replenish_files/figure-html/fig-od_per_GFP-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: GFP fluorescence per OD_{600} for P. putida monoculture calculated from stationary phase data (day 2-12)"><img src="013-BPN_48h-replenish_files/figure-html/fig-od_per_GFP-1.png" class="img-fluid figure-img" width="672"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-od_per_GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: GFP fluorescence per OD<span class="math inline">\(_{600}\)</span> for <em>P. putida</em> monoculture calculated from stationary phase data (day 2-12)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-lm_GFP" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lm_GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Linear regression results for OD<span class="math inline">\(_{600}\)</span> per GFP fluorescence of <em>P. putdia</em> 48h media replenishment fitted form <a href="#fig-od_per_GFP" class="quarto-xref">Figure&nbsp;5</a>
+</figcaption>
+<div aria-describedby="tbl-lm_GFP-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">term</th>
+<th style="text-align: right;">estimate</th>
+<th style="text-align: right;">std.error</th>
+<th style="text-align: right;">statistic</th>
+<th style="text-align: right;">p.value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.2139762</td>
+<td style="text-align: right;">0.1199448</td>
+<td style="text-align: right;">1.783955</td>
+<td style="text-align: right;">0.1345080</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mean_value_GFP70</td>
+<td style="text-align: right;">0.0000848</td>
+<td style="text-align: right;">0.0000077</td>
+<td style="text-align: right;">10.948546</td>
+<td style="text-align: right;">0.0001105</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <div class="cell">
@@ -551,6 +673,8 @@ window.Quarto = {
 </div>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
