@@ -266,8 +266,8 @@ RFP_b
 
 ```{r}
 #| output: true
-#| label: fig-od_per_RFP
-#| fig-cap: "**RFP fluorescence per OD$_{600}$ for *B. subtilis* monoculture** calculated from stationary phase data (day 4-8). Only values from stationary growth phase were used to fit the linear regression." 
+#| label: fig-OD_vs_RFP
+#| fig-cap: "**OD$_{600}$ over RFP fluorescence for *B. subtilis* monoculture** in a semi-continuous culture experiment under well-mixed conditions. Only values from stationary growth phase were used to fit the linear regression (day 4-8)." 
 
 # Pivot wider to make OD and fluorescence measurements separate columns
 od_per_fluo <- summary_A_df %>%
@@ -302,7 +302,7 @@ od_per_fluo %>%
 ```{r}
 #| output: true
 #| label: tbl-lm_RFP
-#| tbl-cap: Linear regression results for OD$_{600}$ per GFP fluorescence of *B. subtilis* 48h media replenishment fitted form @fig-od_per_RFP
+#| tbl-cap: Linear regression results for OD$_{600}$ per RFP fluorescence of *B. subtilis* 48h media replenishment fitted form @fig-od_vs_RFP
 
 broom::tidy(fit_B) |> knitr::kable() # Regression output formatted as table
 ```
@@ -311,7 +311,7 @@ broom::tidy(fit_B) |> knitr::kable() # Regression output formatted as table
 
 ```{r}
 #| output: true
-#| label: fig-od_per_GFP
+#| label: fig-od_vs_GFP
 #| fig-cap: GFP fluorescence per OD$_{600}$ for *P. putida* monoculture calculated from stationary phase data (day 2-12) 
 
 # Calculated regression fit values 
@@ -338,7 +338,7 @@ od_per_fluo %>%
 ```{r}
 #| output: true
 #| label: tbl-lm_GFP
-#| tbl-cap: Linear regression results for OD$_{600}$ per GFP fluorescence of *P. putdia* 48h media replenishment fitted form @fig-od_per_GFP
+#| tbl-cap: Linear regression results for OD$_{600}$ per GFP fluorescence of *P. putdia* 48h media replenishment fitted form @fig-od_vs_GFP
 
 broom::tidy(fit_P) |> knitr::kable() # Regression output formatted as table
 ```

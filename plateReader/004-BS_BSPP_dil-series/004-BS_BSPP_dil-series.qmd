@@ -1,5 +1,5 @@
 ---
-title: "004-BS_BSPP_dil_series"
+title: "004-BS_BSPP_dil-series"
 format: html
 identifier: "004"
 lightbox: true
@@ -168,6 +168,10 @@ summary_df <- summary_df %>%
 
 # Make dilution a properly ordered factor
 summary_df$dilution <- factor(summary_df$dilution, levels = sort(unique(summary_df$dilution)))
+```
+
+```{r}
+write.csv(summary_df, "exp004_summary_df.csv", row.names = FALSE)
 ```
 
 # Data Visualisation

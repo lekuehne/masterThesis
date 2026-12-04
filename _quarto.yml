@@ -14,34 +14,37 @@ website:
     left: 
       - masterThesis.qmd
       - sidebar:MM
-      - sidebar:plateReader
-      - sidebar:mazeChips
+      - sidebar:exp
+      - sidebar:analysis
     right: 
      - href: "https://github.com/lekuehne/masterThesis"
        text: "GitHub"
        icon: github
        
   sidebar:
-    - id: plateReader
-      title: "Well-Mixed"
+    - id: exp
+      title: "Experiments"
       style: "docked"
       background: light
       collapse-level: 2
       contents:
-        - section: "Experiments"
+        - section: "Well-Mixed"
           contents: plateReader/**/*.qmd
+        - section: "Spatially Structured"
+          contents: mazeChips/**/*.qmd
 
-    - id: mazeChips
-      title: "Spatially Structured"
+    - id: analysis
+      title: "Data Analysis"
       style: "docked"
       background: light
       collapse-level: 2
       contents:
-        - section: "Fractal Maze Chip Experiments"
-          contents: mazeChips/**/*.qmd
-        - section: "Analysis"
+        - section: "Reports"
           contents: 
             - SysBioModelingClass.qmd
+        - section: "Analysis"
+          contents: 
+            - Community contributions in well-mixed co-culture.qmd
         
     - id: MM
       title: "Material & Methods"
