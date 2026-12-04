@@ -231,7 +231,12 @@ wrap_plots(
 ) +
   plot_layout(guides = "collect") +
   plot_annotation(tag_levels = "A") &
-  guides(colour = guide_legend(nrow = 1))
+  guides(
+    colour = guide_legend(
+      nrow = 1,
+      override.aes = list(linewidth = 3.5)
+    )
+  )
 
 ```
 
@@ -567,10 +572,9 @@ BsLOG004_batch <- exp004 %>%
 
 - [ ] Write small conclusion comparing the different dataset usages
 
-```{r}
+- [ ] Make lightbox navigatable with arrows throughout entire page
 
-
-```
+- [ ] Hide "On this page" section
 
 
 # Inferring total cell count form OD$_{600}$ data
@@ -579,10 +583,37 @@ BsLOG004_batch <- exp004 %>%
 
 - [ ] Plot NI OD data
 
-- [ ] Make lightbox navigatable with arrows throughout entire page
+```{r}
+#| label: fig_OD_fluo_cont
+#| fig-cap: 48 replenishment all conditions.
 
-- [ ] Hide "On this page" section
- 
+source("colour_scales.R")
+
+exp013 <- read.csv("plateReader/013_BPN_48h-replenish/exp013_summary_before_dil.csv") %>% mutate(condition = str_remove_all(condition, "\\+"))
+
+
+exp013 %>% filter(wavelength == "OD600") %>%
+ggplot(aes(x = time, y = mean_value, colour = condition)) +
+    geom_ribbon(
+      aes(
+        ymin = (mean_value - se),
+        ymax = (mean_value + se),
+        fill = condition
+      ),
+      alpha = 0.1,
+      colour = NA
+    ) +
+    geom_line(linewidth = 1.05) +
+    geom_point() +
+
+    scale_col_cond +
+    labs(x = "Time [h]", y = expression("OD"[600])) +
+    theme_classic()
+
+
+
+```
+
 - [ ] Exp 013 (per replicate)
 
   - [ ] substract noise (from t0 and/or M9 lane) (keep minimally above 0)

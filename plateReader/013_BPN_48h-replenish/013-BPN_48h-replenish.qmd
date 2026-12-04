@@ -165,6 +165,8 @@ summary_A_df <- df_A %>%
     se = sd / sqrt(n), 
     .groups = "drop"
     )
+
+write.csv(summary_B_df, "exp013_summary_before_dil.csv", row.names = FALSE)
 ```
 
 ```{r}

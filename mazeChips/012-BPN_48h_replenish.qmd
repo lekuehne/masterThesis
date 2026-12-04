@@ -164,6 +164,7 @@ GFP_f
 ```
 
 ### Interactive Plot GFP
+
 ```{r}
 d <- df_sum_fractal %>%
   filter(ch == "G", condition %in% c("P", "BP", "BPN", "PN")) %>%
@@ -239,6 +240,7 @@ bscols(
 ```
 
 ### Interactive Plot RFP
+
 ```{r}
 e <- df_sum_fractal %>%
   filter(ch == "R", condition %in% c("B", "BP", "BPN", "P", "BN")) %>%
@@ -312,3 +314,6 @@ bscols(
   p
 )
 ```
+
+- [ ] Show all replicates seperately to make stochasticity more clear
+- [ ] Normalize to 0 or remove t0 values
