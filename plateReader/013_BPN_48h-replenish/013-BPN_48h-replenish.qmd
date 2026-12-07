@@ -46,7 +46,7 @@ Process function for excel raw data from Tecan Spark plate reader (Toxic Lab):
 
 process_plate <- function(file_path) {
   raw <- read_excel(file_path, col_names = FALSE)
-  
+
   # Extract plate sections
   OD600  <- raw[37:44, 2:13]
   GFP70 <- raw[70:77, 2:13]
@@ -59,12 +59,12 @@ process_plate <- function(file_path) {
     out$wavelength <- name
     return(out)
   }
-  
+
   OD600  <- to_long(OD600,  "OD600")
   GFP70 <- to_long(GFP70, "GFP70")
   RFP85 <- to_long(RFP85, "RFP85")
   RFP90  <- to_long(RFP90,  "RFP90")
-  
+
   # Combine
   plate_concat <- rbind(OD600, GFP70, RFP85, RFP90)
   plate_concat <- setNames(
@@ -166,7 +166,9 @@ summary_A_df <- df_A %>%
     .groups = "drop"
     )
 
-write.csv(summary_B_df, "exp013_summary_before_dil.csv", row.names = FALSE)
+write.csv(summary_A_df, "exp013_summary_before_dil.csv", row.names = FALSE)
+write.csv(summary_B_df, "exp013_summary_after_dil.csv", row.names = FALSE)
+
 ```
 
 ```{r}
@@ -175,13 +177,18 @@ BS_clean <- read.csv("df_before-dilution.csv") %>% filter(well == "A...9")
 ```
 
 # Data Visualization
-::: panel-tabset
+::::: {.columns}
+:::: {.column width="50%"}
 
-## OD
+### Before dilution/media replenishment
+
+::: {.panel-tabset}
+
+### OD
 
 ```{r}
 #| output: true
-#| label: fig-OD
+#| label: fig-OD_before_dil
 #| fig-cap: OD$_{600}$ of all conditions before dilution/media replenishment.
 #| lightbox:
 #|   group: tab
@@ -203,6 +210,7 @@ OD_b
 ```
 
 ```{r}
+# Without uncontaminated single replicate of B.s.:
 OD <- summary_A_df %>% 
   filter(wavelength %in% c("OD600")) %>% 
   ggplot(aes(x = time, y = mean_value, color = condition)) +
@@ -215,11 +223,11 @@ OD <- summary_A_df %>%
 OD
 ```
 
-## GFP
+### GFP
 
 ```{r}
 #| output: true
-#| label: fig-GFP
+#| label: fig-GFP_before_dil
 #| fig-cap: GFP of all conditions before media replenishment
 #| lightbox:
 #|   group: tab
@@ -230,17 +238,19 @@ GFP <- summary_A_df %>%
   geom_line() + 
   geom_point() + 
   geom_errorbar( aes(ymin = mean_value - se, ymax = mean_value + se), width = 0.5 ) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "GFP70"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
   theme_classic() +
   labs(y="GFP", x="time [h]")
 
 GFP
 ```
 
-## RFP
+### RFP
 
 ```{r}
 #| output: true
-#| label: fig-RFP_b
+#| label: fig-RFP_before_dil
 #| fig-cap: RFP of all conditions before media replenishment with single 
 #| lightbox:
 #|   group: tab
@@ -260,7 +270,94 @@ RFP_b <- summary_A_df %>%
 
 RFP_b
 ```
+
 :::
+::::
+
+:::: {.column width="50%"}
+
+### After dilution/media replenishment
+
+::: {.panel-tabset}
+
+### OD
+
+```{r}
+#| output: true
+#| label: fig-OD_after_dil
+#| fig-cap: OD$_{600}$ of all conditions AFTER dilution/media replenishment.
+#| lightbox:
+#|   group: post_dil
+
+OD_b <- summary_B_df %>% 
+  filter(wavelength %in% c("OD600")) %>% 
+  ggplot() +
+  geom_line(aes(x = time, y = mean_value, color = condition)) + 
+  geom_point(aes(x = time, y = mean_value, color = condition)) + 
+  geom_errorbar(aes(x = time, y = mean_value, color = condition,
+                    ymin = mean_value - se, ymax = mean_value + se),
+                width = 0.5) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "OD600"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
+  theme_classic() +
+  labs(y = "RFP", x = "time [h]")
+
+OD_b
+```
+
+### GFP
+
+```{r}
+#| output: true
+#| label: fig-GFP_after_dil
+#| fig-cap: GFP of all conditions AFTER media replenishment
+#| lightbox:
+#|   group: post_dil
+
+GFP <- summary_B_df %>% 
+  filter(wavelength %in% c("GFP70")) %>% 
+  ggplot(aes(x = time, y = mean_value, color = condition)) +
+  geom_line() + 
+  geom_point() + 
+  geom_errorbar( aes(ymin = mean_value - se, ymax = mean_value + se), width = 0.5 ) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "GFP70"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
+  theme_classic() +
+  labs(y="GFP", x="time [h]")
+
+GFP
+```
+
+### RFP
+
+```{r}
+#| output: true
+#| label: fig-RFP_after_dil
+#| fig-cap: RFP of all conditions before media replenishment with single 
+#| lightbox:
+#|   group: post_dil
+
+RFP_b <- summary_B_df %>% 
+  filter(wavelength %in% c("RFP90")) %>% 
+  ggplot() +
+  geom_line(aes(x = time, y = mean_value, color = condition)) + 
+  geom_point(aes(x = time, y = mean_value, color = condition)) + 
+  geom_errorbar(aes(x = time, y = mean_value, color = condition,
+                    ymin = mean_value - se, ymax = mean_value + se),
+                width = 0.5) + 
+  geom_line(data = BS_clean %>% filter(wavelength == "RFP90"),
+            aes(x = time, y = value, color = condition), linetype = "dashed") +
+  theme_classic() +
+  labs(y = "RFP", x = "time [h]")
+
+RFP_b
+```
+
+:::
+::::
+:::::
+
+
 
 ## Fluorescence per OD regression fit
 
@@ -304,7 +401,7 @@ od_per_fluo %>%
 ```{r}
 #| output: true
 #| label: tbl-lm_RFP
-#| tbl-cap: Linear regression results for OD$_{600}$ per RFP fluorescence of *B. subtilis* 48h media replenishment fitted form @fig-od_vs_RFP
+#| tbl-cap: Linear regression results for OD$_{600}$ per RFP fluorescence of *B. subtilis* 48h media replenishment fitted form @fig-OD_vs_RFP
 
 broom::tidy(fit_B) |> knitr::kable() # Regression output formatted as table
 ```
