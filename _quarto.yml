@@ -44,7 +44,7 @@ website:
             - SysBioModelingClass.qmd
         - section: "Analysis"
           contents: 
-            - Community contributions in well-mixed co-culture.qmd
+            - Community_contributions_in_well-mixed_co-culture.qmd
         
     - id: MM
       title: "Material & Methods"

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -181,7 +216,7 @@ window.Quarto = {
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Spatially Structured</li>
         <li>
-    <a class="dropdown-item" href="./mazeChips/experiment.html">
+    <a class="dropdown-item" href="./mazeChips/012-BPN_48h_replenish.html">
  <span class="dropdown-text">012-BPN_48h_replenish</span></a>
   </li>  
     </ul>
@@ -199,7 +234,7 @@ window.Quarto = {
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Analysis</li>
         <li>
-    <a class="dropdown-item" href="./Community contributions in well-mixed co-culture.html">
+    <a class="dropdown-item" href="./Community_contributions_in_well-mixed_co-culture.html">
  <span class="dropdown-text">Community contributions in well-mixed co-culture</span></a>
   </li>  
     </ul>
@@ -223,7 +258,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Community contributions in well-mixed co-culture.html">Analysis</a></li><li class="breadcrumb-item"><a href="./Community contributions in well-mixed co-culture.html">Community contributions in well-mixed co-culture</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Community_contributions_in_well-mixed_co-culture.html">Analysis</a></li><li class="breadcrumb-item"><a href="./Community_contributions_in_well-mixed_co-culture.html">Community contributions in well-mixed co-culture</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -257,7 +292,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./Community contributions in well-mixed co-culture.html" class="sidebar-item-text sidebar-link active">
+  <a href="./Community_contributions_in_well-mixed_co-culture.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Community contributions in well-mixed co-culture</span></a>
   </div>
 </li>
@@ -274,7 +309,11 @@ window.Quarto = {
    
   <ul>
   <li><a href="#correlating-fluorescence-intensity-to-od_600" id="toc-correlating-fluorescence-intensity-to-od_600" class="nav-link active" data-scroll-target="#correlating-fluorescence-intensity-to-od_600">Correlating fluorescence intensity to OD<span class="math inline">\(_{600}\)</span></a></li>
-  <li><a href="#inferring-total-cell-count-form-od_600-data" id="toc-inferring-total-cell-count-form-od_600-data" class="nav-link" data-scroll-target="#inferring-total-cell-count-form-od_600-data">Inferring total cell count form OD<span class="math inline">\(_{600}\)</span> data</a></li>
+  <li><a href="#inferring-total-cell-count-form-od_600-data" id="toc-inferring-total-cell-count-form-od_600-data" class="nav-link" data-scroll-target="#inferring-total-cell-count-form-od_600-data">Inferring total cell count form OD<span class="math inline">\(_{600}\)</span> data</a>
+  <ul class="collapse">
+  <li><a href="#original-exp013-dataset" id="toc-original-exp013-dataset" class="nav-link" data-scroll-target="#original-exp013-dataset">Original exp013 dataset</a></li>
+  <li><a href="#removing-noisebackground-by-substracting-m9-control" id="toc-removing-noisebackground-by-substracting-m9-control" class="nav-link" data-scroll-target="#removing-noisebackground-by-substracting-m9-control">Removing noise/background by substracting M9 control</a></li>
+  </ul></li>
   <li><a href="#lotka-volterra-modeling-of-complex-community-as-three-species-co-culture" id="toc-lotka-volterra-modeling-of-complex-community-as-three-species-co-culture" class="nav-link" data-scroll-target="#lotka-volterra-modeling-of-complex-community-as-three-species-co-culture">Lotka Volterra modeling of complex community as three species co-culture</a></li>
   </ul>
 </nav>
@@ -282,7 +321,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Community contributions in well-mixed co-culture.html">Analysis</a></li><li class="breadcrumb-item"><a href="./Community contributions in well-mixed co-culture.html">Community contributions in well-mixed co-culture</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Community_contributions_in_well-mixed_co-culture.html">Analysis</a></li><li class="breadcrumb-item"><a href="./Community_contributions_in_well-mixed_co-culture.html">Community contributions in well-mixed co-culture</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Community contributions in well-mixed co-culture</h1>
 </div>
@@ -318,7 +357,7 @@ Datapoints after reaching carrying capacity were were selected specifically.</p>
 <div id="fig-OD_fluo_all_dilutions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-OD_fluo_all_dilutions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD_fluo_all_dilutions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: OD and GFP/RFP for different inoculation frequencies"><img src="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD_fluo_all_dilutions-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD_fluo_all_dilutions-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: OD and GFP/RFP for different inoculation frequencies"><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD_fluo_all_dilutions-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-OD_fluo_all_dilutions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: OD and GFP/RFP for different inoculation frequencies
@@ -326,6 +365,16 @@ Figure&nbsp;1: OD and GFP/RFP for different inoculation frequencies
 </figure>
 </div>
 </div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regression Bs OD over RFP</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fit_Bs_single_dil <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> mean_R, <span class="at">data =</span> Bs004 <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">between</span>(time, <span class="fl">15.5</span>, <span class="fl">22.5</span>)))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regression Pp OD over GFP</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fit_Pp_single_dil <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> mean_G, <span class="at">data =</span> Pp002 <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">between</span>(time, <span class="fl">17.5</span>, <span class="fl">22.5</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Bs t&lt; 22.5</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Bs t&lt; 35</a></li></ul>
@@ -336,7 +385,7 @@ Figure&nbsp;1: OD and GFP/RFP for different inoculation frequencies
 <div id="fig-OD-fluo-lm-single-dilution_1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-OD-fluo-lm-single-dilution_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_1-1.png" class="lightbox" data-gallery="Bs_logtime" title="Figure&nbsp;2: Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_1-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_1-1.png" class="lightbox" data-gallery="Bs_logtime" title="Figure&nbsp;2: Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_1-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-OD-fluo-lm-single-dilution_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively.
@@ -352,7 +401,7 @@ Figure&nbsp;2: Linear correlation of OD<span class="math inline">\(_{600}\)</spa
 <div id="fig-OD-fluo-lm-single-dilution_2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-OD-fluo-lm-single-dilution_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_2-1.png" class="lightbox" data-gallery="Bs_logtime" title="Figure&nbsp;3: Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community-contributions-in-well-mixed-co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_2-1.png" class="img-fluid figure-img" width="672"></a>
+<a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_2-1.png" class="lightbox" data-gallery="Bs_logtime" title="Figure&nbsp;3: Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig-OD-fluo-lm-single-dilution_2-1.png" class="img-fluid figure-img" width="672"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-OD-fluo-lm-single-dilution_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively.
@@ -371,6 +420,8 @@ Figure&nbsp;3: Linear correlation of OD<span class="math inline">\(_{600}\)</spa
 <ul class="task-list">
 <li><p><label><input type="checkbox">Include datapoints from continuous cultures experiment (013) and redo regression</label></p></li>
 <li><p><label><input type="checkbox">Write small conclusion comparing the different dataset usages</label></p></li>
+<li><p><label><input type="checkbox">Make lightbox navigatable with arrows throughout entire page</label></p></li>
+<li><p><label><input type="checkbox">Hide “On this page” section</label></p></li>
 </ul>
 </section>
 <section id="inferring-total-cell-count-form-od_600-data" class="level1">
@@ -378,18 +429,116 @@ Figure&nbsp;3: Linear correlation of OD<span class="math inline">\(_{600}\)</spa
 <ul class="task-list">
 <li><p><label><input type="checkbox">Collect datapoints from NI monoculture data cont.-culture exp and form exp013 monoculture</label></p></li>
 <li><p><label><input type="checkbox">Plot NI OD data</label></p></li>
-<li><p><label><input type="checkbox">Exp 013 (per replicate)</label></p>
+</ul>
+<section id="original-exp013-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="original-exp013-dataset">Original exp013 dataset</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig_OD_fluo_cont-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="48 replenishment all conditions."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/fig_OD_fluo_cont-1.png" class="img-fluid figure-img" width="672" alt="48 replenishment all conditions."></a></p>
+<figcaption>48 replenishment all conditions.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="removing-noisebackground-by-substracting-m9-control" class="level2">
+<h2 class="anchored" data-anchor-id="removing-noisebackground-by-substracting-m9-control">Removing noise/background by substracting M9 control</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># M9 control per wavelength and time point</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>m9 <span class="ot">&lt;-</span> exp013 <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(condition <span class="sc">==</span> <span class="st">"M9"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(wavelength, time, <span class="at">bg_mean =</span> mean_value, <span class="at">bg_sd =</span> sd, <span class="at">bg_se =</span> se)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Substracting the M9 values (negative/empty control) from all test conditions. </span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>noise_rem_exp013 <span class="ot">&lt;-</span> exp013 <span class="sc">%&gt;%</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(condition <span class="sc">!=</span> <span class="st">"M9"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(m9, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"wavelength"</span>, <span class="st">"time"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_value =</span> mean_value <span class="sc">-</span> bg_mean,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sqrt</span>(sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> bg_sd<span class="sc">^</span><span class="dv">2</span>),   <span class="co"># error propagation for a difference</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="fu">sqrt</span>(se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> bg_se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>bg_mean, <span class="sc">-</span>bg_sd, <span class="sc">-</span>bg_se)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Pivot wider to give each wavelength one colum for easier plotting</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>noise_rem_exp013 <span class="ot">&lt;-</span> noise_rem_exp013 <span class="sc">%&gt;%</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(condition, time, wavelength, mean_value, sd, se) <span class="sc">%&gt;%</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from  =</span> wavelength,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> <span class="fu">c</span>(mean_value, sd, se),</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_glue  =</span> <span class="st">"{wavelength}_{.value}"</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove timepoints after 200h to account for contamination occurence</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>noise_rem_exp013 <span class="ot">&lt;-</span> noise_rem_exp013 <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="fu">between</span>(time, <span class="dv">0</span>, <span class="dv">200</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">OD600</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">RFP</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">GFP</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in geom_errorbar(aes(ymin = (OD600_mean_value - OD600_se), ymax =
+(OD600_mean_value + : Ignoring unknown aesthetics: fill</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in geom_errorbar(aes(ymin = (RFP90_mean_value - RFP90_se), ymax =
+(RFP90_mean_value + : Ignoring unknown aesthetics: fill</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<div class="cell">
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in geom_errorbar(aes(ymin = (GFP70_mean_value - GFP70_se), ymax =
+(GFP70_mean_value + : Ignoring unknown aesthetics: fill</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
 <ul class="task-list">
+<li><p><label><input type="checkbox">Doing analysis per summarized condition or per replicate?</label></p></li>
 <li><p><label><input type="checkbox">substract noise (from t0 and/or M9 lane) (keep minimally above 0)</label></p></li>
 <li><p><label><input type="checkbox">normalize to OD/fluo regression</label></p></li>
 <li><p><label><input type="checkbox">calculate OD contribution in co-culture</label></p></li>
 <li><p><label><input type="checkbox">convert from OD to cell count</label></p></li>
-</ul></li>
 <li><p><label><input type="checkbox">Summarize replicates</label></p>
 <ul class="task-list">
 <li><label><input type="checkbox">also try summarizing replicates before conversion/normalization and see if outcome differs</label></li>
 </ul></li>
 </ul>
+</section>
 </section>
 <section id="lotka-volterra-modeling-of-complex-community-as-three-species-co-culture" class="level1">
 <h1>Lotka Volterra modeling of complex community as three species co-culture</h1>

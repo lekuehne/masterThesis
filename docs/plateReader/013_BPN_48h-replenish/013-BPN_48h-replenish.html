@@ -235,7 +235,7 @@ window.Quarto = {
         <li><hr class="dropdown-divider"></li>
         <li class="dropdown-header">Analysis</li>
         <li>
-    <a class="dropdown-item" href="../../Community contributions in well-mixed co-culture.html">
+    <a class="dropdown-item" href="../../Community_contributions_in_well-mixed_co-culture.html">
  <span class="dropdown-text">Community contributions in well-mixed co-culture</span></a>
   </li>  
     </ul>
@@ -433,7 +433,7 @@ window.Quarto = {
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>process_plate <span class="ot">&lt;-</span> <span class="cf">function</span>(file_path) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  raw <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(file_path, <span class="at">col_names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Extract plate sections</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  OD600  <span class="ot">&lt;-</span> raw[<span class="dv">37</span><span class="sc">:</span><span class="dv">44</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">13</span>]</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  GFP70 <span class="ot">&lt;-</span> raw[<span class="dv">70</span><span class="sc">:</span><span class="dv">77</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">13</span>]</span>
@@ -446,12 +446,12 @@ window.Quarto = {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    out<span class="sc">$</span>wavelength <span class="ot">&lt;-</span> name</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(out)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  OD600  <span class="ot">&lt;-</span> <span class="fu">to_long</span>(OD600,  <span class="st">"OD600"</span>)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  GFP70 <span class="ot">&lt;-</span> <span class="fu">to_long</span>(GFP70, <span class="st">"GFP70"</span>)</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  RFP85 <span class="ot">&lt;-</span> <span class="fu">to_long</span>(RFP85, <span class="st">"RFP85"</span>)</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  RFP90  <span class="ot">&lt;-</span> <span class="fu">to_long</span>(RFP90,  <span class="st">"RFP90"</span>)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Combine</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  plate_concat <span class="ot">&lt;-</span> <span class="fu">rbind</span>(OD600, GFP70, RFP85, RFP90)</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  plate_concat <span class="ot">&lt;-</span> <span class="fu">setNames</span>(</span>

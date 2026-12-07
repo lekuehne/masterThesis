@@ -1,17 +1,17 @@
----
-title: "Community contributions in well-mixed co-culture"
-format: 
-  html:
-    code-copy: true
-    code-fold: true
-    code-summary: "Show code"
-    echo: false
-execute:
-    cache: true
-lightbox: true
----
-
-```{r}
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
 #| output: false
 # Load required libraries
 library(tidyverse)
@@ -19,22 +19,22 @@ library(plotly)
 library(patchwork)
 library(grid)
 library(scales)
-```
-
-# Correlating fluorescence intensity to OD$_{600}$
-
-Here we use datapoints from different monoculture (semi-)continuous culture (media replenishment and culture dilution every 48 h) experiments to correlate fluorescence intensity to OD$_{600}$ for each species. Thereby we can estimated the contribution of each species to the total OD$_{600}$ in co-culture experiments.\
-Datapoints after reaching carrying capacity were were selected specifically.
-
-We also tried adding datapoints form monoculture batch experiments selecting timepoints with log-phase growth only.
-
-- PP monoculture serial dilution from exp 002 (use mainly 10\^-6)
-- BS monoculture serial dilution from exp 004 (use mainly 10\^-3 maybe 10\^-2)
-- NI monoculture serial dilution from exp 003 (serial dil.) AND from exp 013 NI monoculture condition
-- Maybe include datapoints form log growth phase also from different starting frequencies to have more datapoints. Aditionally, including datapoints from semi-continuous culture experiments right after media replenishment (*.B.xslx).
-- Also maybe include datapoints form log phase from batch culture experiment (007)
-
-```{r}
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
 # Load datasets from different experiments 
 
 exp002 <- read.csv("plateReader/002-PP-BS-dil_series/summary_df.csv")
@@ -44,9 +44,9 @@ exp004 <- read.csv("plateReader/004-BS_BSPP_dil-series/exp004_summary_df.csv")
 Bs004 <- exp004 %>% filter(species == "B.subtilis", dilution == "10^-3")
 
 
-```
-
-```{r}
+#
+#
+#
 # Defining color palette for dilutions
 conds <- c("10^-1", "10^-2", "10^-3", "10^-4", "10^-5", "10^-6", "10^-7")
 cols  <- setNames(rev(RColorBrewer::brewer.pal(7, "Dark2")), conds)
@@ -92,11 +92,11 @@ row_Pp <- wrap_elements(
            gp = gpar(fontsize = 18, fontface = "italic")),
   ignore_tag = TRUE
 )
-```
-
-
-
-```{r}
+#
+#
+#
+#
+#
 #| label: fig-OD_fluo_all_dilutions
 #| fig-cap: OD and GFP/RFP for different inoculation frequencies 
 
@@ -238,11 +238,23 @@ wrap_plots(
     )
   )
 
-```
+#
+#
+#
+#| echo: true
+#| label: OD-vs-fluo-regression-calc
 
-::: panel-tabset
-## Bs t< 22.5
-```{r}
+# Linear regression Bs OD over RFP
+fit_Bs_single_dil <- lm(mean_OD ~ mean_R, data = Bs004 %>% filter(between(time, 15.5, 22.5)))
+
+# Linear regression Pp OD over GFP
+fit_Pp_single_dil <- lm(mean_OD ~ mean_G, data = Pp002 %>% filter(between(time, 17.5, 22.5)))
+
+#
+#
+#
+#
+#
 #| warning: false
 #| label: fig-OD-fluo-lm-single-dilution_1
 #| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively.
@@ -296,9 +308,6 @@ Bs004_OD_RFP <- Bs004 %>%
       axis.text.y.right = element_text(colour = "#ff7e7e"),
       axis.title.y.right = element_text(colour = "#ff7e7e"),
     )
-
-# Linear regression Bs OD over RFP
-fit_Bs_single_dil <- lm(mean_OD ~ mean_R, data = Bs004 %>% filter(between(time, 15.5, 22.5)))
 
 Bs_lm_sigle_dil <- ggplot(Bs004 %>% filter(between(time, 15.5, 22.5)), aes(x = mean_R, y = mean_OD)) +
   geom_point() +
@@ -358,9 +367,6 @@ Pp002_OD_GFP <- Pp002 %>%
     )
 
 
-# Linear regression Pp OD over GFP
-fit_Pp_single_dil <- lm(mean_OD ~ mean_G, data = Pp002 %>% filter(between(time, 17.5, 22.5)))
-
 Pp_lm_sigle_dil <- ggplot(Pp002 %>% filter(between(time, 17.5, 22.5)), aes(x = mean_G, y = mean_OD)) +
   geom_point() +
   geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
@@ -389,10 +395,10 @@ wrap_plots(
   widths = c(0.5, 5, 5)
 ) +
   plot_annotation(tag_levels = "A")
-```
-
-## Bs t< 35
-```{r}
+#
+#
+#
+#
 #| warning: false
 #| label: fig-OD-fluo-lm-single-dilution_2
 #| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively.
@@ -550,15 +556,15 @@ wrap_plots(
   widths = c(0.5, 5, 5)
 ) +
   plot_annotation(tag_levels = "A")
-```
-
-:::
-
-- [ ] Make table with regression coefficients
-
-- [ ] Include datapoints from different dilutions and redo regression (also datapoints form exp013)
-
-```{r}
+#
+#
+#
+#
+#
+#
+#
+#
+#
 BsLOG004_batch <- exp004 %>%
   filter(
     species == "B.subtilis",
@@ -566,24 +572,26 @@ BsLOG004_batch <- exp004 %>%
     (dilution == "10^-2" & between(time, 7, 15))
   )
 
-```
-
-- [ ] Include datapoints from continuous cultures experiment (013) and redo regression
-
-- [ ] Write small conclusion comparing the different dataset usages
-
-- [ ] Make lightbox navigatable with arrows throughout entire page
-
-- [ ] Hide "On this page" section
-
-
-# Inferring total cell count form OD$_{600}$ data
-
-- [ ] Collect datapoints from NI monoculture data cont.-culture exp and form exp013 monoculture
-
-- [ ] Plot NI OD data
-
-```{r}
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
 #| label: fig_OD_fluo_cont
 #| fig-cap: 48 replenishment all conditions.
 
@@ -609,29 +617,119 @@ ggplot(aes(x = time, y = mean_value, colour = condition)) +
     scale_col_cond +
     labs(x = "Time [h]", y = expression("OD"[600])) +
     theme_classic()
+#
+#
+#
+#
+#
+#| echo: true
 
+# M9 control per wavelength and time point
+m9 <- exp013 %>%
+  filter(condition == "M9") %>%
+  select(wavelength, time, bg_mean = mean_value, bg_sd = sd, bg_se = se)
 
+# Substracting the M9 values (negative/empty control) from all test conditions. 
+noise_rem_exp013 <- exp013 %>%
+  filter(condition != "M9") %>%
+  left_join(m9, by = c("wavelength", "time")) %>%
+  mutate(
+    mean_value = mean_value - bg_mean,
+    sd = sqrt(sd^2 + bg_sd^2),   # error propagation for a difference
+    se = sqrt(se^2 + bg_se^2)
+  ) %>%
+  select(-bg_mean, -bg_sd, -bg_se)
 
+# Pivot wider to give each wavelength one colum for easier plotting
+noise_rem_exp013 <- noise_rem_exp013 %>%
+  select(condition, time, wavelength, mean_value, sd, se) %>%
+  pivot_wider(
+    names_from  = wavelength,
+    values_from = c(mean_value, sd, se),
+    names_glue  = "{wavelength}_{.value}"
+  )
+
+# Remove timepoints after 200h to account for contamination occurence
+noise_rem_exp013 <- noise_rem_exp013 %>% filter(between(time, 0, 200))
+#
+#
+#
+#
+#
+#
+#| label: 
+#| fig-cap: 
+ggplot(noise_rem_exp013, aes(x = time, y = OD600_mean_value, colour = condition)) +
+    geom_errorbar(
+      aes(
+        ymin = (OD600_mean_value - OD600_se),
+        ymax = (OD600_mean_value + OD600_se),
+        fill = condition
+      ), width = 0) +
+    geom_line(linewidth = 1.05) +
+    geom_point() +
+
+    scale_col_cond +
+    labs(x = "Time [h]", y = expression("OD"[600])) +
+    theme_classic()
+#
+#
+#
+#
+ggplot(noise_rem_exp013, aes(x = time, y = RFP90_mean_value, colour = condition)) +
+    geom_errorbar(
+      aes(
+        ymin = (RFP90_mean_value - RFP90_se),
+        ymax = (RFP90_mean_value + RFP90_se),
+        fill = condition
+      ), width = 0) +
+    geom_line(linewidth = 1.05) +
+    geom_point() +
+
+    scale_col_cond +
+    labs(x = "Time [h]", y = "RFP") +
+    theme_classic()
+#
+#
+#
+#
+ggplot(noise_rem_exp013, aes(x = time, y = GFP70_mean_value, colour = condition)) +
+    geom_errorbar(
+      aes(
+        ymin = (GFP70_mean_value - GFP70_se),
+        ymax = (GFP70_mean_value + GFP70_se),
+        fill = condition
+      ), width = 0) +
+    geom_line(linewidth = 1.05) +
+    geom_point() +
+
+    scale_col_cond +
+    labs(x = "Time [h]", y = "GFP") +
+    theme_classic()
 ```
-
-- [ ] Exp 013 (per replicate)
-
-  - [ ] substract noise (from t0 and/or M9 lane) (keep minimally above 0)
-
-  - [ ] normalize to OD/fluo regression
-
-  - [ ] calculate OD contribution in co-culture
-
-  - [ ] convert from OD to cell count
-
-- [ ] Summarize replicates
-
-  - [ ] also try summarizing replicates before conversion/normalization and see if outcome differs
-
-# Lotka Volterra modeling of complex community as three species co-culture
-
-- [ ] Apply `gauseR` function and calculated interaction coefficients and K values
-
-- [ ] Plot different K values as boxplots
-
-- [ ] Also try calculating LV model per replicate and then calculate mean from coefficients (does this even work? Which replicate condition to compare to which?)
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#

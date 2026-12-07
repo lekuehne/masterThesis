@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>012-BPN_48h_replenish – Thesis Results of Leander Kühne</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../plateReader/013_BPN_48h-replenish/013-BPN_48h-replenish.html" rel="prev">
+<link href="../favmonster.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b00bbc5d18641909010dc7baa7b302ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="../site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="../site_libs/bootstrap-grid-3.4.1/bootstrap-grid.min.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Thesis Results of Leander Kühne</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../masterThesis.html"> 
+<span class="menu-text">Introduction</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-material--methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Material &amp; Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-material--methods">    
+        <li>
+    <a class="dropdown-item" href="../MM.html">
+ <span class="dropdown-text">Materials and Methods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../NI enrichment and extraction.html">
+ <span class="dropdown-text">NI enrichment and extraction</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-experiments" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Experiments</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-experiments">    
+        <li class="dropdown-header">Well-Mixed</li>
+        <li>
+    <a class="dropdown-item" href="../plateReader/001-all_conditions_same_OD/001-all_conditions_same_OD.html">
+ <span class="dropdown-text">001 All Conditions Same OD</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../plateReader/002-PP-BS-dil_series/002-PP-BS-dil_series.html">
+ <span class="dropdown-text">002 PP BS Dil Series</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../plateReader/003-NI-dil_series-media_test/003-NI-dil_series-media_test.html">
+ <span class="dropdown-text">003 NI Dil Series Media Test</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../plateReader/004-BS_BSPP_dil-series/004-BS_BSPP_dil-series.html">
+ <span class="dropdown-text">004 BS BSPP Dil Series</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../plateReader/008-Media_replenishment/008-Media_replenishment.html">
+ <span class="dropdown-text">008 Media Replenishment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../plateReader/013_BPN_48h-replenish/013-BPN_48h-replenish.html">
+ <span class="dropdown-text">013 BPN 48h Replenish</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Spatially Structured</li>
+        <li>
+    <a class="dropdown-item" href="../mazeChips/012-BPN_48h_replenish.html">
+ <span class="dropdown-text">012-BPN_48h_replenish</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-analysis">    
+        <li class="dropdown-header">Reports</li>
+        <li>
+    <a class="dropdown-item" href="../SysBioModelingClass.html">
+ <span class="dropdown-text">Lotka—Volterra modeling of a spatially informed three-species microbial community as a two-species co-culture perturbed by the third</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Analysis</li>
+        <li>
+    <a class="dropdown-item" href="../Community_contributions_in_well-mixed_co-culture.html">
+ <span class="dropdown-text">Community contributions in well-mixed co-culture</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/lekuehne/masterThesis"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">GitHub</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../mazeChips/012-BPN_48h_replenish.html">Spatially Structured</a></li><li class="breadcrumb-item"><a href="../mazeChips/012-BPN_48h_replenish.html">012-BPN_48h_replenish</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Well-Mixed</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">001 All Conditions Same OD</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/001-all_conditions_same_OD/001-all_conditions_same_OD.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">001-all_conditions_same_OD</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">002 PP BS Dil Series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/002-PP-BS-dil_series/002-PP-BS-dil_series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">002-PP-BS-dil_series</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">003 NI Dil Series Media Test</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/003-NI-dil_series-media_test/003-NI-dil_series-media_test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">003-NI-dil_series-media_test</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">004 BS BSPP Dil Series</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/004-BS_BSPP_dil-series/004-BS_BSPP_dil-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">004-BS_BSPP_dil-series</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">008 Media Replenishment</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/008-Media_replenishment/008-Media_replenishment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">008-Media_replenishment</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">013 BPN 48h Replenish</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../plateReader/013_BPN_48h-replenish/013-BPN_48h-replenish.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">013-BPN_48h-replenish</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Spatially Structured</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mazeChips/012-BPN_48h_replenish.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">012-BPN_48h_replenish</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#visualize" id="toc-visualize" class="nav-link active" data-scroll-target="#visualize">Visualize</a>
+  <ul class="collapse">
+  <li><a href="#gfp-across-all-fractals" id="toc-gfp-across-all-fractals" class="nav-link" data-scroll-target="#gfp-across-all-fractals">GFP across all fractals:</a></li>
+  <li><a href="#rfp-across-all-fractals" id="toc-rfp-across-all-fractals" class="nav-link" data-scroll-target="#rfp-across-all-fractals">RFP across all fractals:</a></li>
+  <li><a href="#gfp-for-p.-putida-per-fractal" id="toc-gfp-for-p.-putida-per-fractal" class="nav-link" data-scroll-target="#gfp-for-p.-putida-per-fractal">GFP for <em>P. putida</em> per fractal:</a></li>
+  <li><a href="#interactive-plot-gfp" id="toc-interactive-plot-gfp" class="nav-link" data-scroll-target="#interactive-plot-gfp">Interactive Plot GFP</a></li>
+  <li><a href="#interactive-plot-rfp" id="toc-interactive-plot-rfp" class="nav-link" data-scroll-target="#interactive-plot-rfp">Interactive Plot RFP</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../mazeChips/012-BPN_48h_replenish.html">Spatially Structured</a></li><li class="breadcrumb-item"><a href="../mazeChips/012-BPN_48h_replenish.html">012-BPN_48h_replenish</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">012-BPN_48h_replenish</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="visualize" class="level2">
+<h2 class="anchored" data-anchor-id="visualize">Visualize</h2>
+<section id="gfp-across-all-fractals" class="level3">
+<h3 class="anchored" data-anchor-id="gfp-across-all-fractals">GFP across all fractals:</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="012-BPN_48h_replenish_files/figure-html/GFP-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="GFP intensity of all conditions averaged across all levels of fractal complexity."><img src="012-BPN_48h_replenish_files/figure-html/GFP-1.png" class="img-fluid figure-img" width="672" alt="GFP intensity of all conditions averaged across all levels of fractal complexity."></a></p>
+<figcaption>GFP intensity of all conditions averaged across all levels of fractal complexity.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="rfp-across-all-fractals" class="level3">
+<h3 class="anchored" data-anchor-id="rfp-across-all-fractals">RFP across all fractals:</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="012-BPN_48h_replenish_files/figure-html/RFP-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="RFP intensity of all conditions averaged across all levels of fractal complexity."><img src="012-BPN_48h_replenish_files/figure-html/RFP-1.png" class="img-fluid figure-img" width="672" alt="RFP intensity of all conditions averaged across all levels of fractal complexity."></a></p>
+<figcaption>RFP intensity of all conditions averaged across all levels of fractal complexity.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gfp-for-p.-putida-per-fractal" class="level3">
+<h3 class="anchored" data-anchor-id="gfp-for-p.-putida-per-fractal">GFP for <em>P. putida</em> per fractal:</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="012-BPN_48h_replenish_files/figure-html/GFP_f-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="GFP intensity of all conditions per level of fractal complexity."><img src="012-BPN_48h_replenish_files/figure-html/GFP_f-1.png" class="img-fluid figure-img" width="672" alt="GFP intensity of all conditions per level of fractal complexity."></a></p>
+<figcaption>GFP intensity of all conditions per level of fractal complexity.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interactive-plot-gfp" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-plot-gfp">Interactive Plot GFP</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-2">
+<div id="cond" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="cond">Condition</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="B">
+<span>B</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="BP">
+<span>BP</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="BPN">
+<span>BPN</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="P">
+<span>P</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="PN">
+<span>PN</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="cond">{
+  "map": {
+    "B": ["1", "2", "3", "4", "13", "14", "15", "16", "33", "34", "35", "36", "53", "54", "55", "56", "73", "74", "75", "76", "93", "94", "95", "96", "113", "114", "115", "116", "133", "134", "135", "136", "153", "154", "155", "156", "173", "174", "175", "176", "193", "194", "195", "196", "205", "206", "207", "208", "217", "218", "219", "220", "229", "232", "237", "242", "247", "252", "257", "262", "267", "272", "277", "280", "283"],
+    "BP": ["5", "6", "7", "8", "17", "18", "19", "20", "37", "38", "39", "40", "57", "58", "59", "60", "77", "78", "79", "80", "97", "98", "99", "100", "117", "118", "119", "120", "137", "138", "139", "140", "157", "158", "159", "160", "177", "178", "179", "180", "197", "198", "199", "200", "209", "210", "211", "212", "221", "222", "223", "224", "230", "233", "238", "243", "248", "253", "258", "263", "268", "273", "278", "281", "284"],
+    "BPN": ["21", "22", "23", "24", "41", "42", "43", "44", "61", "62", "63", "64", "81", "82", "83", "84", "101", "102", "103", "104", "121", "122", "123", "124", "141", "142", "143", "144", "161", "162", "163", "164", "181", "182", "183", "184", "234", "239", "244", "249", "254", "259", "264", "269", "274"],
+    "P": ["9", "10", "11", "12", "25", "26", "27", "28", "45", "46", "47", "48", "65", "66", "67", "68", "85", "86", "87", "88", "105", "106", "107", "108", "125", "126", "127", "128", "145", "146", "147", "148", "165", "166", "167", "168", "185", "186", "187", "188", "201", "202", "203", "204", "213", "214", "215", "216", "225", "226", "227", "228", "231", "235", "240", "245", "250", "255", "260", "265", "270", "275", "279", "282", "285"],
+    "PN": ["29", "30", "31", "32", "49", "50", "51", "52", "69", "70", "71", "72", "89", "90", "91", "92", "109", "110", "111", "112", "129", "130", "131", "132", "149", "150", "151", "152", "169", "170", "171", "172", "189", "190", "191", "192", "236", "241", "246", "251", "256", "261", "266", "271", "276"]
+  },
+  "group": ["SharedData563e1264"]
+}</script>
+</div>
+<div id="frac" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="frac">Fractal</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="0">
+<span>0</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="1">
+<span>1</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="3">
+<span>3</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="5">
+<span>5</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="Mean">
+<span>Mean</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="frac">{
+  "map": {
+    "0": ["1", "5", "9", "13", "17", "21", "25", "29", "33", "37", "41", "45", "49", "53", "57", "61", "65", "69", "73", "77", "81", "85", "89", "93", "97", "101", "105", "109", "113", "117", "121", "125", "129", "133", "137", "141", "145", "149", "153", "157", "161", "165", "169", "173", "177", "181", "185", "189", "193", "197", "201", "205", "209", "213", "217", "221", "225"],
+    "1": ["2", "6", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86", "90", "94", "98", "102", "106", "110", "114", "118", "122", "126", "130", "134", "138", "142", "146", "150", "154", "158", "162", "166", "170", "174", "178", "182", "186", "190", "194", "198", "202", "206", "210", "214", "218", "222", "226"],
+    "3": ["3", "7", "11", "15", "19", "23", "27", "31", "35", "39", "43", "47", "51", "55", "59", "63", "67", "71", "75", "79", "83", "87", "91", "95", "99", "103", "107", "111", "115", "119", "123", "127", "131", "135", "139", "143", "147", "151", "155", "159", "163", "167", "171", "175", "179", "183", "187", "191", "195", "199", "203", "207", "211", "215", "219", "223", "227"],
+    "5": ["4", "8", "12", "16", "20", "24", "28", "32", "36", "40", "44", "48", "52", "56", "60", "64", "68", "72", "76", "80", "84", "88", "92", "96", "100", "104", "108", "112", "116", "120", "124", "128", "132", "136", "140", "144", "148", "152", "156", "160", "164", "168", "172", "176", "180", "184", "188", "192", "196", "200", "204", "208", "212", "216", "220", "224", "228"],
+    "Mean": ["229", "230", "231", "232", "233", "234", "235", "236", "237", "238", "239", "240", "241", "242", "243", "244", "245", "246", "247", "248", "249", "250", "251", "252", "253", "254", "255", "256", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285"]
+  },
+  "group": ["SharedData563e1264"]
+}</script>
+</div>
+</div>
+<div class="col-xs-10">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-1e117bc18454d7d1fad3" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-1e117bc18454d7d1fad3">{"x":{"visdat":{"6de1c22a7e0a3":["function () ","plotlyVisDat"]},"cur_data":"6de1c22a7e0a3","attrs":{"6de1c22a7e0a3":{"x":{},"y":{},"mode":"lines+markers","error_y":{},"text":{},"hoverinfo":"text+x+y","color":{},"colors":["#1B9E77","#41AE8D","#67BEA4","#8DCEBB","#B3DED1","#D95F02","#DF792C","#E59456","#ECAF80","#F2C9AA","#7570B3","#8C87BF","#A39FCC","#BAB7D9","#D1CFE5","#A9B370","#B7BF87","#C5CC9F","#D3D9B7","#E2E5CF","#B75B5B","#C37676","#CF9191","#DBADAD","#E7C8C8"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"time [d]"},"yaxis":{"domain":[0,1],"automargin":true,"title":"GFP"},"legend":{"title":{"text":"condition_fractal"}},"dragmode":"zoom","hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2,4,6,8,10,12,14,16,18],"y":[3625847052.2042823,3820525490.7185035,4034874510.8589859,4127559512.6534929,4518905763.9641247,5035057629.8700142,5899019692.7893076,6040912661.8496141,6242691270.1355391],"mode":"lines+markers","error_y":{"color":"rgba(117,112,179,1)","array":[4746977.2373482743,3382968.7697892278,2703015.5017717723,11457523.083169663,7849574.0497245593,9470927.6312807966,11036709.269664697,13056541.532997169,15589871.378309339],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["21","41","61","81","101","121","141","161","181"],"set":"SharedData563e1264","name":"BPN_0","marker":{"color":"rgba(117,112,179,1)","line":{"color":"rgba(117,112,179,1)"}},"textfont":{"color":"rgba(117,112,179,1)"},"error_x":{"color":"rgba(117,112,179,1)"},"line":{"color":"rgba(117,112,179,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3795379338.8749356,4039364330.8820605,4903145870.3036861,5033750929.5649462,5528340783.1347075,6731947009.1700039,8216388581.8087606,8843385966.7788353,9136946103.359539],"mode":"lines+markers","error_y":{"color":"rgba(140,135,191,1)","array":[11209770.565605532,4476158.2921605064,31779055.777462725,226098785.99552658,219043746.96602681,233417564.48569354,235112982.2879076,275633318.09553796,265947663.08513692],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["22","42","62","82","102","122","142","162","182"],"set":"SharedData563e1264","name":"BPN_1","marker":{"color":"rgba(140,135,191,1)","line":{"color":"rgba(140,135,191,1)"}},"textfont":{"color":"rgba(140,135,191,1)"},"error_x":{"color":"rgba(140,135,191,1)"},"line":{"color":"rgba(140,135,191,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3836801113.013793,3983612455.3716145,4580821572.3653326,4878093085.4360533,5570091701.3091249,6981580625.7408752,8203411733.6766644,9025185345.1639786,9104866842.1865215],"mode":"lines+markers","error_y":{"color":"rgba(163,159,204,1)","array":[277730200.17740029,279996836.03465199,16043325.482195759,39766236.756663375,32851449.373904057,44344843.431504756,584542674.32906973,403199486.88438237,438755226.96129096],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["23","43","63","83","103","123","143","163","183"],"set":"SharedData563e1264","name":"BPN_3","marker":{"color":"rgba(163,159,204,1)","line":{"color":"rgba(163,159,204,1)"}},"textfont":{"color":"rgba(163,159,204,1)"},"error_x":{"color":"rgba(163,159,204,1)"},"line":{"color":"rgba(163,159,204,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3781588018.2419214,4000363573.3313036,4437349592.2466745,4670540038.8424215,5764668003.3314648,7176481907.4686499,9165908562.0453854,10052551152.89044,10257556314.07889],"mode":"lines+markers","error_y":{"color":"rgba(186,183,217,1)","array":[518881241.8039785,56269456.257691346,49938697.662519239,49585681.886399657,111982872.18026645,191104084.66011393,176497078.22817698,190931678.49235174,197014370.11692867],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["24","44","64","84","104","124","144","164","184"],"set":"SharedData563e1264","name":"BPN_5","marker":{"color":"rgba(186,183,217,1)","line":{"color":"rgba(186,183,217,1)"}},"textfont":{"color":"rgba(186,183,217,1)"},"error_x":{"color":"rgba(186,183,217,1)"},"line":{"color":"rgba(186,183,217,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3759903880.5837331,3960966462.5758705,4489047886.4436693,4677485891.6242285,5345501562.9348555,6481266793.0623856,7871182142.5800295,8490508781.6707172,8685515132.4401226],"mode":"lines+markers","error_y":{"color":"rgba(209,207,229,1)","array":[423087616.48903555,311919870.1817441,397216342.85802132,346498933.26248956,103728416.71024886,110928502.43326339,95066082.752679646,105089344.9988891,1222481196.1485598],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["234","239","244","249","254","259","264","269","274"],"set":"SharedData563e1264","name":"BPN_Mean","marker":{"color":"rgba(209,207,229,1)","line":{"color":"rgba(209,207,229,1)"}},"textfont":{"color":"rgba(209,207,229,1)"},"error_x":{"color":"rgba(209,207,229,1)"},"line":{"color":"rgba(209,207,229,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[691111776.73102856,4287088663.3486314,5261340595.1635256,5752255876.3203497,5629596685.5118341,6260677428.1015234,8176961681.6537828,11186007172.785526,12070978443.58919,14055610255.956026,27666890160.143688,32607157810.739971,27878078458.135258],"mode":"lines+markers","error_y":{"color":"rgba(217,95,2,1)","array":[481998077.32610494,696351169.177894,748563703.87209201,53847095.275262475,51393855.050100774,50944559.882205538,83401904.554830402,26222039.107145399,42214282.095542319,44539455.633456908,41249801.381717831,670463972.44037914,517296181.6641553],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["5","17","37","57","77","97","117","137","157","177","197","209","221"],"set":"SharedData563e1264","name":"BP_0","marker":{"color":"rgba(217,95,2,1)","line":{"color":"rgba(217,95,2,1)"}},"textfont":{"color":"rgba(217,95,2,1)"},"error_x":{"color":"rgba(217,95,2,1)"},"line":{"color":"rgba(217,95,2,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[666485442.44309998,4292241338.2762141,4829970633.5118713,5132758859.8765678,5230035149.5878258,6452052495.6002712,9343770544.2543106,13333931824.25584,14669286913.562834,17639972487.061069,34430935792.249443,37703606310.138512,30648662616.700298],"mode":"lines+markers","error_y":{"color":"rgba(223,121,44,1)","array":[767330490.7307663,467583912.80478686,234025116.12344417,508549982.87355185,241218908.26297277,214643917.12957191,547100415.59095263,411046923.09061641,444925539.89147478,285620476.67041659,88688980.655827612,75844264.473653063,88252246.049864024],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["6","18","38","58","78","98","118","138","158","178","198","210","222"],"set":"SharedData563e1264","name":"BP_1","marker":{"color":"rgba(223,121,44,1)","line":{"color":"rgba(223,121,44,1)"}},"textfont":{"color":"rgba(223,121,44,1)"},"error_x":{"color":"rgba(223,121,44,1)"},"line":{"color":"rgba(223,121,44,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[695449369.98901427,4419911342.4206457,5122540534.0887547,6434465555.7091894,6525193669.193634,7470292586.9622545,12581357974.855358,18427785342.449379,18874806390.658737,22369049958.721935,42651980052.549202,43691340633.785316,38848469231.976845],"mode":"lines+markers","error_y":{"color":"rgba(229,148,86,1)","array":[172033413.14261338,54854768.399312481,149628376.80352485,186590595.18145639,95589109.741076797,618947722.50668788,542674731.94925141,774959944.68383634,433969591.15283865,278927332.03856111,422037167.66889834,293021992.98898041,324026451.28597152],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["7","19","39","59","79","99","119","139","159","179","199","211","223"],"set":"SharedData563e1264","name":"BP_3","marker":{"color":"rgba(229,148,86,1)","line":{"color":"rgba(229,148,86,1)"}},"textfont":{"color":"rgba(229,148,86,1)"},"error_x":{"color":"rgba(229,148,86,1)"},"line":{"color":"rgba(229,148,86,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[663694582.73112857,4329193507.0941887,5100608879.9108229,5621205439.4895,5487104849.1922255,7082747646.0391998,11048381548.304819,16421143080.890556,17541483039.937187,18755099511.024014,25639681193.690113,25408496950.385887,20517365275.270828],"mode":"lines+markers","error_y":{"color":"rgba(236,175,128,1)","array":[607209442.78248882,435565075.10948652,391661554.71372563,475500236.48344004,95016473.919760421,113919746.1391263,112043929.16145383,141727533.28479841,163276467.49135673,390286996.49372226,529636863.88085419,241619483.38710767,692771711.31043851],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["8","20","40","60","80","100","120","140","160","180","200","212","224"],"set":"SharedData563e1264","name":"BP_5","marker":{"color":"rgba(236,175,128,1)","line":{"color":"rgba(236,175,128,1)"}},"textfont":{"color":"rgba(236,175,128,1)"},"error_x":{"color":"rgba(236,175,128,1)"},"line":{"color":"rgba(236,175,128,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[679185292.97356784,4332108712.7849197,5078615160.6687431,5735171432.8489017,5717982588.3713799,6816442539.1758118,10287617937.267067,14842216855.095325,15789138696.936987,18204933053.190762,32597371799.658112,34852650426.262421,29473143895.520809],"mode":"lines+markers","error_y":{"color":"rgba(242,201,170,1)","array":[757063434.11024535,903050268.53437054,711708866.15168822,165841506.18384737,378058285.90891421,324139561.7689935,655614320.89938843,716714664.54553008,590948318.97811723,495937733.72402638,501610180.9924255,124483479.68140396,171809388.72254148],"thickness":1,"width":4},"text":["condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["230","233","238","243","248","253","258","263","268","273","278","281","284"],"set":"SharedData563e1264","name":"BP_Mean","marker":{"color":"rgba(242,201,170,1)","line":{"color":"rgba(242,201,170,1)"}},"textfont":{"color":"rgba(242,201,170,1)"},"error_x":{"color":"rgba(242,201,170,1)"},"line":{"color":"rgba(242,201,170,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[484318200.4507857,3827937314.8259201,3833226628.9308972,3224829183.887114,3324531573.3334856,3728669335.0549798,4893754944.4454288,8850196881.9129639,10471810410.151381,11583578108.060749,19534689250.838787,21947692900.729671,21879497779.025642],"mode":"lines+markers","error_y":{"color":"rgba(183,91,91,1)","array":[215018981.96028325,332387339.03768736,363046157.34310937,662098479.3139751,934511473.38817859,821142767.56979823,1022608885.4573292,1174778901.3927038,2156186561.9017067,1524531664.7847018,200422186.0466136,658006024.68241954,504383735.43697095],"thickness":1,"width":4},"text":["condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["1","13","33","53","73","93","113","133","153","173","193","205","217"],"set":"SharedData563e1264","name":"B_0","marker":{"color":"rgba(183,91,91,1)","line":{"color":"rgba(183,91,91,1)"}},"textfont":{"color":"rgba(183,91,91,1)"},"error_x":{"color":"rgba(183,91,91,1)"},"line":{"color":"rgba(183,91,91,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[474606666.30837142,3816255464.4465742,3803638525.4793372,3285874101.6607323,3539015886.3002057,4442763479.4950714,6326328771.6124229,12157428746.405897,13256190128.316322,14594112982.017311,23054146472.280029,22746676195.857986,22130927772.095428],"mode":"lines+markers","error_y":{"color":"rgba(195,118,118,1)","array":[780261467.07684267,790403418.37430656,985348265.70221043,967894491.82637644,1161043241.1681781,185573796.4488076,524526976.72480375,298647207.1104899,671519283.89667237,598920638.59899175,1246314458.4815097,2013724743.27108,1746222244.8406751],"thickness":1,"width":4},"text":["condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["2","14","34","54","74","94","114","134","154","174","194","206","218"],"set":"SharedData563e1264","name":"B_1","marker":{"color":"rgba(195,118,118,1)","line":{"color":"rgba(195,118,118,1)"}},"textfont":{"color":"rgba(195,118,118,1)"},"error_x":{"color":"rgba(195,118,118,1)"},"line":{"color":"rgba(195,118,118,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[499983822.74691427,3879822621.8057656,3861381817.7767143,3327518962.6319394,3596259014.2043571,4604805133.2665968,6756626548.0672598,13596564507.813303,15468710491.647478,17582779038.045856,26940237122.729198,28934010143.729656,29660829475.753529],"mode":"lines+markers","error_y":{"color":"rgba(207,145,145,1)","array":[1524398389.0309165,1414467228.3337476,2948641506.9468298,1814197508.5140555,242908749.00637856,799282835.62133467,641423290.51566172,910233773.28010976,1543269792.6058052,1737431445.7748125,1834024846.008055,1809308723.8199832,330604843.10529423],"thickness":1,"width":4},"text":["condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["3","15","35","55","75","95","115","135","155","175","195","207","219"],"set":"SharedData563e1264","name":"B_3","marker":{"color":"rgba(207,145,145,1)","line":{"color":"rgba(207,145,145,1)"}},"textfont":{"color":"rgba(207,145,145,1)"},"error_x":{"color":"rgba(207,145,145,1)"},"line":{"color":"rgba(207,145,145,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[485559458.5452857,3889076332.3175459,3901093448.9850831,3338983316.1503787,3474573790.0443916,4035647460.4082456,7092906228.5016232,15295267326.355728,17357221881.397293,18405400263.0396,19952713469.766228,21290189748.637501,20243160565.656227],"mode":"lines+markers","error_y":{"color":"rgba(219,173,173,1)","array":[806527073.02178073,490109206.36368507,1047338455.7629761,906842580.67100346,1206938458.8240504,1937262199.5114713,1563082366.5017126,1464767200.6345966,1443614715.0209439,2717189120.7365084,1975763642.846586,232305189.12764594,836136946.37239194],"thickness":1,"width":4},"text":["condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["4","16","36","56","76","96","116","136","156","176","196","208","220"],"set":"SharedData563e1264","name":"B_5","marker":{"color":"rgba(219,173,173,1)","line":{"color":"rgba(219,173,173,1)"}},"textfont":{"color":"rgba(219,173,173,1)"},"error_x":{"color":"rgba(219,173,173,1)"},"line":{"color":"rgba(219,173,173,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[486117037.01283926,3853272933.3489513,3849835105.2930079,3294301391.082541,3483595065.9706101,4202971352.0562234,6267404123.1566839,12474864365.621973,14138483227.878119,15541467597.79088,22370446578.903561,23729642247.238705,23478603898.132706],"mode":"lines+markers","error_y":{"color":"rgba(231,200,200,1)","array":[591420288.00446236,1067300912.7332348,2134129440.0754354,2451668246.3928323,1734187255.1886783,1581567677.8283513,664882846.76611364,1101793026.3576145,772332573.61885273,1130967892.1339509,818521539.98813915,1095503570.9463034,1893546946.6194685],"thickness":1,"width":4},"text":["condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["229","232","237","242","247","252","257","262","267","272","277","280","283"],"set":"SharedData563e1264","name":"B_Mean","marker":{"color":"rgba(231,200,200,1)","line":{"color":"rgba(231,200,200,1)"}},"textfont":{"color":"rgba(231,200,200,1)"},"error_x":{"color":"rgba(231,200,200,1)"},"line":{"color":"rgba(231,200,200,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3614123261.1020179,3672843948.746675,3619880802.7284713,3627791243.4134178,3855007806.2322893,5078081488.7468748,6192459207.9605427,7271012221.5072746,7930259463.3023176],"mode":"lines+markers","error_y":{"color":"rgba(169,179,112,1)","array":[1305058025.0257735,1347844423.0609879,1355211715.2408719,2451850335.3499479,1534940180.2691784,261963400.51088509,985854482.18201244,627083059.4303472,1032261612.0341899],"thickness":1,"width":4},"text":["condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0","condition: PN<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["29","49","69","89","109","129","149","169","189"],"set":"SharedData563e1264","name":"PN_0","marker":{"color":"rgba(169,179,112,1)","line":{"color":"rgba(169,179,112,1)"}},"textfont":{"color":"rgba(169,179,112,1)"},"error_x":{"color":"rgba(169,179,112,1)"},"line":{"color":"rgba(169,179,112,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3610555419.5697284,3628272431.2718463,3679625453.1320677,3962812618.0953107,4329849629.9083214,6262500967.5172892,8227312709.6037683,9886265554.9297352,10392846771.498247],"mode":"lines+markers","error_y":{"color":"rgba(183,191,135,1)","array":[1918129223.3285978,3158383754.1855731,2210811248.3600411,1537066532.3950899,816761036.6134553,1191351051.1926701,890868063.81147826,1104358608.0678432,4462440973.3894625],"thickness":1,"width":4},"text":["condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1","condition: PN<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["30","50","70","90","110","130","150","170","190"],"set":"SharedData563e1264","name":"PN_1","marker":{"color":"rgba(183,191,135,1)","line":{"color":"rgba(183,191,135,1)"}},"textfont":{"color":"rgba(183,191,135,1)"},"error_x":{"color":"rgba(183,191,135,1)"},"line":{"color":"rgba(183,191,135,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3678270168.0632071,3769630373.3302145,3691277186.602757,4070934197.1862893,4386417909.2296782,6027797846.2550716,7722201726.7847681,9072511161.5883217,9290885750.721632],"mode":"lines+markers","error_y":{"color":"rgba(197,204,159,1)","array":[6304600838.2502108,3031798277.3484898,2107141202.6197546,2826623625.4756827,1933462212.4291282,3379896441.7077222,2732431748.0808268,5062539659.4841051,9253625681.2170868],"thickness":1,"width":4},"text":["condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3","condition: PN<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["31","51","71","91","111","131","151","171","191"],"set":"SharedData563e1264","name":"PN_3","marker":{"color":"rgba(197,204,159,1)","line":{"color":"rgba(197,204,159,1)"}},"textfont":{"color":"rgba(197,204,159,1)"},"error_x":{"color":"rgba(197,204,159,1)"},"line":{"color":"rgba(197,204,159,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3627050671.8045607,3792107041.1467109,3713488176.1189857,4185015659.273375,4726967294.6694002,7442344345.8276711,9636128171.6619434,10618865296.354746,10354525717.965237],"mode":"lines+markers","error_y":{"color":"rgba(211,217,183,1)","array":[6535857643.3554859,3620338535.6871567,3909293277.3667989,5746384264.3179941,2685902017.7887964,2011510557.6151755,3223999471.9702868,2055100283.6157601,3338890931.1283536],"thickness":1,"width":4},"text":["condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5","condition: PN<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["32","52","72","92","112","132","152","172","192"],"set":"SharedData563e1264","name":"PN_5","marker":{"color":"rgba(211,217,183,1)","line":{"color":"rgba(211,217,183,1)"}},"textfont":{"color":"rgba(211,217,183,1)"},"error_x":{"color":"rgba(211,217,183,1)"},"line":{"color":"rgba(211,217,183,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3632499880.1348786,3715713448.6238618,3676067904.6455708,3961638429.4920983,4324560660.009922,6202681162.0867271,7944525454.0027552,9212163558.5950203,9492129425.8718586],"mode":"lines+markers","error_y":{"color":"rgba(226,229,207,1)","array":[2664243833.2208729,3715712588.1428781,7838266235.4781799,5649604802.5370531,3840146610.182466,2693628948.9640718,5185682326.3898201,2501467659.3463535,1799746895.4663992],"thickness":1,"width":4},"text":["condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean","condition: PN<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["236","241","246","251","256","261","266","271","276"],"set":"SharedData563e1264","name":"PN_Mean","marker":{"color":"rgba(226,229,207,1)","line":{"color":"rgba(226,229,207,1)"}},"textfont":{"color":"rgba(226,229,207,1)"},"error_x":{"color":"rgba(226,229,207,1)"},"line":{"color":"rgba(226,229,207,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[690355276.22485709,5154867058.2324572,7223589447.0870037,5572878373.2212429,6490082242.2583246,7443413326.5098219,10878658396.017172,15818126660.532839,18457609439.480186,19071700294.09798,18992868939.959244,17984793563.926899,17577158952.039116],"mode":"lines+markers","error_y":{"color":"rgba(27,158,119,1)","array":[905546351.00710559,1656381475.7107601,2114172125.0058272,2057818630.3645833,3261514741.0432549,7210939051.4849472,5203776040.9920797,3900435305.5329733,3553401.44638988,5667964.3864402045,11160480.363427727,113045883.33351049,136023273.89354694],"thickness":1,"width":4},"text":["condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0","condition: P<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["9","25","45","65","85","105","125","145","165","185","201","213","225"],"set":"SharedData563e1264","name":"P_0","marker":{"color":"rgba(27,158,119,1)","line":{"color":"rgba(27,158,119,1)"}},"textfont":{"color":"rgba(27,158,119,1)"},"error_x":{"color":"rgba(27,158,119,1)"},"line":{"color":"rgba(27,158,119,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[704562139.03385711,4630929208.7543497,5391837568.4336538,4486531038.2670479,5519833366.6272326,6672454981.7153568,10603984867.139868,15973911948.461725,20205495895.19276,22206424984.158592,32600620566.123043,29647668241.199684,28311799135.231842],"mode":"lines+markers","error_y":{"color":"rgba(65,174,141,1)","array":[18833827.364871267,243186606.16253889,35537622.768671267,93543200.413159937,184558426.15629482,51833025.209686302,415517616.03159815,30964687.305690337,19806549.948063686,307664814.61906761,162090647.72347343,216999698.11516371,55787894.187498778],"thickness":1,"width":4},"text":["condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1","condition: P<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["10","26","46","66","86","106","126","146","166","186","202","214","226"],"set":"SharedData563e1264","name":"P_1","marker":{"color":"rgba(65,174,141,1)","line":{"color":"rgba(65,174,141,1)"}},"textfont":{"color":"rgba(65,174,141,1)"},"error_x":{"color":"rgba(65,174,141,1)"},"line":{"color":"rgba(65,174,141,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[748180237.20387137,5016256962.1151218,5994077823.8087034,4684293654.5765858,5414144752.5461216,6459941736.493268,10676037722.133196,16955643456.927967,20193948703.531269,21791556387.657207,27755576441.803814,25148748765.694157,23747812254.083599],"mode":"lines+markers","error_y":{"color":"rgba(103,190,164,1)","array":[65687866.343450278,302303143.04383057,168006652.24761412,243044003.59061894,60937687.657147981,180326409.93841869,383316018.97663754,212167544.98336831,290491607.05298138,114617963.19978996,366823703.79801333,771289632.56634533,296258578.58616912],"thickness":1,"width":4},"text":["condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3","condition: P<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["11","27","47","67","87","107","127","147","167","187","203","215","227"],"set":"SharedData563e1264","name":"P_3","marker":{"color":"rgba(103,190,164,1)","line":{"color":"rgba(103,190,164,1)"}},"textfont":{"color":"rgba(103,190,164,1)"},"error_x":{"color":"rgba(103,190,164,1)"},"line":{"color":"rgba(103,190,164,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[780134823.49752855,5129068463.3437538,6509958892.8345852,4814132432.4379139,6324453712.6020575,7373600292.2981215,12850471841.328632,16004434305.232439,16266050554.520565,16584446202.379597,14419817481.272671,15158484315.448029,15189511611.996401],"mode":"lines+markers","error_y":{"color":"rgba(141,206,187,1)","array":[493697622.25450945,240950646.0673897,769248159.35938764,1026223214.1684645,361790081.92861074,856638983.39451396,375719226.1780315,752109827.81602943,999303617.67098057,395312898.84219217,1000508592.1896775,478299533.30464816,699859573.75391626],"thickness":1,"width":4},"text":["condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5","condition: P<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["12","28","48","68","88","108","128","148","168","188","204","216","228"],"set":"SharedData563e1264","name":"P_5","marker":{"color":"rgba(141,206,187,1)","line":{"color":"rgba(141,206,187,1)"}},"textfont":{"color":"rgba(141,206,187,1)"},"error_x":{"color":"rgba(141,206,187,1)"},"line":{"color":"rgba(141,206,187,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[730808118.99002862,4982780423.1114206,6279865933.040987,4889458874.6256981,5937128518.5084343,6987352584.2541418,11252288206.654716,16188029092.788742,18780776148.181194,19913531967.073345,23442220857.289692,21984923721.567192,21206570488.337738],"mode":"lines+markers","error_y":{"color":"rgba(179,222,209,1)","array":[893510814.70241416,414544922.79965329,1147860574.3180394,508322713.14409167,2097168903.4732964,1827982024.8160427,3341906905.4455066,1911370561.9557784,1870008545.5872746,2826440876.2305064,1707612537.9964962,1508115405.7786644,2610318938.694078],"thickness":1,"width":4},"text":["condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean","condition: P<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["231","235","240","245","250","255","260","265","270","275","279","282","285"],"set":"SharedData563e1264","name":"P_Mean","marker":{"color":"rgba(179,222,209,1)","line":{"color":"rgba(179,222,209,1)"}},"textfont":{"color":"rgba(179,222,209,1)"},"error_x":{"color":"rgba(179,222,209,1)"},"line":{"color":"rgba(179,222,209,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0,"ctGroups":["SharedData563e1264"]},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p>Interactive plot of fluorescence intensity of all conditions per levels of fractal complexity.</p>
+</div>
+</div>
+</section>
+<section id="interactive-plot-rfp" class="level3">
+<h3 class="anchored" data-anchor-id="interactive-plot-rfp">Interactive Plot RFP</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-2">
+<div id="cond" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="cond">Condition</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="B">
+<span>B</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="BN">
+<span>BN</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="BP">
+<span>BP</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="cond" value="BPN">
+<span>BPN</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="cond">{
+  "map": {
+    "B": ["1", "2", "3", "4", "9", "10", "11", "12", "25", "26", "27", "28", "41", "42", "43", "44", "57", "58", "59", "60", "73", "74", "75", "76", "89", "90", "91", "92", "105", "106", "107", "108", "121", "122", "123", "124", "137", "138", "139", "140", "153", "154", "155", "156", "161", "162", "163", "164", "169", "170", "171", "172", "177", "179", "183", "187", "191", "195", "199", "203", "207", "211", "215", "217", "219"],
+    "BN": ["13", "14", "15", "16", "29", "30", "31", "32", "45", "46", "47", "48", "61", "62", "63", "64", "77", "78", "79", "80", "93", "94", "95", "96", "109", "110", "111", "112", "125", "126", "127", "128", "141", "142", "143", "144", "180", "184", "188", "192", "196", "200", "204", "208", "212"],
+    "BP": ["5", "6", "7", "8", "17", "18", "19", "20", "33", "34", "35", "36", "49", "50", "51", "52", "65", "66", "67", "68", "81", "82", "83", "84", "97", "98", "99", "100", "113", "114", "115", "116", "129", "130", "131", "132", "145", "146", "147", "148", "157", "158", "159", "160", "165", "166", "167", "168", "173", "174", "175", "176", "178", "181", "185", "189", "193", "197", "201", "205", "209", "213", "216", "218", "220"],
+    "BPN": ["21", "22", "23", "24", "37", "38", "39", "40", "53", "54", "55", "56", "69", "70", "71", "72", "85", "86", "87", "88", "101", "102", "103", "104", "117", "118", "119", "120", "133", "134", "135", "136", "149", "150", "151", "152", "182", "186", "190", "194", "198", "202", "206", "210", "214"]
+  },
+  "group": ["SharedData6599d489"]
+}</script>
+</div>
+<div id="frac" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="frac">Fractal</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="0">
+<span>0</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="1">
+<span>1</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="3">
+<span>3</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="5">
+<span>5</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="frac" value="Mean">
+<span>Mean</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="frac">{
+  "map": {
+    "0": ["1", "5", "9", "13", "17", "21", "25", "29", "33", "37", "41", "45", "49", "53", "57", "61", "65", "69", "73", "77", "81", "85", "89", "93", "97", "101", "105", "109", "113", "117", "121", "125", "129", "133", "137", "141", "145", "149", "153", "157", "161", "165", "169", "173"],
+    "1": ["2", "6", "10", "14", "18", "22", "26", "30", "34", "38", "42", "46", "50", "54", "58", "62", "66", "70", "74", "78", "82", "86", "90", "94", "98", "102", "106", "110", "114", "118", "122", "126", "130", "134", "138", "142", "146", "150", "154", "158", "162", "166", "170", "174"],
+    "3": ["3", "7", "11", "15", "19", "23", "27", "31", "35", "39", "43", "47", "51", "55", "59", "63", "67", "71", "75", "79", "83", "87", "91", "95", "99", "103", "107", "111", "115", "119", "123", "127", "131", "135", "139", "143", "147", "151", "155", "159", "163", "167", "171", "175"],
+    "5": ["4", "8", "12", "16", "20", "24", "28", "32", "36", "40", "44", "48", "52", "56", "60", "64", "68", "72", "76", "80", "84", "88", "92", "96", "100", "104", "108", "112", "116", "120", "124", "128", "132", "136", "140", "144", "148", "152", "156", "160", "164", "168", "172", "176"],
+    "Mean": ["177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "220"]
+  },
+  "group": ["SharedData6599d489"]
+}</script>
+</div>
+</div>
+<div class="col-xs-10">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-b74a199a8c76e5e3fa8a" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-b74a199a8c76e5e3fa8a">{"x":{"visdat":{"6de1c765010ba":["function () ","plotlyVisDat"]},"cur_data":"6de1c765010ba","attrs":{"6de1c765010ba":{"x":{},"y":{},"mode":"lines+markers","error_y":{},"text":{},"hoverinfo":"text+x+y","color":{},"colors":["#D95F02","#DF792C","#E59456","#ECAF80","#F2C9AA","#7570B3","#8C87BF","#A39FCC","#BAB7D9","#D1CFE5","#A9B370","#B7BF87","#C5CC9F","#D3D9B7","#E2E5CF","#B75B5B","#C37676","#CF9191","#DBADAD","#E7C8C8"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"time [d]"},"yaxis":{"domain":[0,1],"automargin":true,"title":"RFP"},"legend":{"title":{"text":"condition_fractal"}},"dragmode":"zoom","hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2,4,6,8,10,12,14,16,18],"y":[3102115378.1263251,3156228670.1815534,3450883747.7481966,3083508230.8249216,3152140860.2385216,3155122295.3843322,3149624279.3911929,3161657973.0549712,3177911092.2434072],"mode":"lines+markers","error_y":{"color":"rgba(169,179,112,1)","array":[37376794.936181113,26127606.250314254,35516057.971442066,39301386.704256453,1831275.7267958054,3280316.7726231059,3560227.1566064246,7929436.491427172,169615256.86959419],"thickness":1,"width":4},"text":["condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0","condition: BN<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["13","29","45","61","77","93","109","125","141"],"set":"SharedData6599d489","name":"BN_0","marker":{"color":"rgba(169,179,112,1)","line":{"color":"rgba(169,179,112,1)"}},"textfont":{"color":"rgba(169,179,112,1)"},"error_x":{"color":"rgba(169,179,112,1)"},"line":{"color":"rgba(169,179,112,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3161436779.9709105,3259776085.9012108,3496907561.6649499,3162406187.3288498,3212442844.2743106,3231890640.9304466,3281361089.3420963,3256045918.6775393,3269557443.2863965],"mode":"lines+markers","error_y":{"color":"rgba(183,191,135,1)","array":[171098005.82251281,154006156.19281682,496849255.35279977,19011996.195069015,42862483.987946071,28246532.451278631,186236049.33771327,77993460.258163735,56158201.912198573],"thickness":1,"width":4},"text":["condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1","condition: BN<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["14","30","46","62","78","94","110","126","142"],"set":"SharedData6599d489","name":"BN_1","marker":{"color":"rgba(183,191,135,1)","line":{"color":"rgba(183,191,135,1)"}},"textfont":{"color":"rgba(183,191,135,1)"},"error_x":{"color":"rgba(183,191,135,1)"},"line":{"color":"rgba(183,191,135,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3139927422.1401391,3115072862.5187645,3405480630.550561,3124675831.1881108,3149361567.5526466,3143452823.6678715,3341918510.8689713,3294909030.0932393,3321396037.686975],"mode":"lines+markers","error_y":{"color":"rgba(197,204,159,1)","array":[49427478.520134486,89324467.111192822,16589748.400352459,39739395.59105204,32837300.533857994,51105842.872905739,441219131.2183308,367002174.8256861,279706138.33267784],"thickness":1,"width":4},"text":["condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3","condition: BN<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["15","31","47","63","79","95","111","127","143"],"set":"SharedData6599d489","name":"BN_3","marker":{"color":"rgba(197,204,159,1)","line":{"color":"rgba(197,204,159,1)"}},"textfont":{"color":"rgba(197,204,159,1)"},"error_x":{"color":"rgba(197,204,159,1)"},"line":{"color":"rgba(197,204,159,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[2886961121.8608427,3145321077.4414072,3430248207.4680858,3031825696.1553855,3021155663.0587678,3147888020.16185,3401297523.0819645,3466555653.3408394,3493727294.2028394],"mode":"lines+markers","error_y":{"color":"rgba(211,217,183,1)","array":[532362808.04512227,33830289.765647762,46682169.935238965,111469828.83141372,136981714.93762442,134739274.22231501,89148006.29267408,85108860.081196398,123199255.99120536],"thickness":1,"width":4},"text":["condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5","condition: BN<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["16","32","48","64","80","96","112","128","144"],"set":"SharedData6599d489","name":"BN_5","marker":{"color":"rgba(211,217,183,1)","line":{"color":"rgba(211,217,183,1)"}},"textfont":{"color":"rgba(211,217,183,1)"},"error_x":{"color":"rgba(211,217,183,1)"},"line":{"color":"rgba(211,217,183,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3072610175.5245543,3169099674.0107341,3445880036.8579483,3100603986.3743172,3133775233.7810616,3169588445.0361252,3293550350.6710563,3294792143.7916474,3315647966.8549047],"mode":"lines+markers","error_y":{"color":"rgba(226,229,207,1)","array":[88077907.345797986,89046803.478108734,93588225.72921595,89436959.960239217,1002180523.2959415,1148840747.66783,1118980232.1841869,1164030049.0878026,105000100.78548662],"thickness":1,"width":4},"text":["condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean","condition: BN<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["180","184","188","192","196","200","204","208","212"],"set":"SharedData6599d489","name":"BN_Mean","marker":{"color":"rgba(226,229,207,1)","line":{"color":"rgba(226,229,207,1)"}},"textfont":{"color":"rgba(226,229,207,1)"},"error_x":{"color":"rgba(226,229,207,1)"},"line":{"color":"rgba(226,229,207,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3042361070.2603998,3378956845.7964501,3274673455.4418821,3010451890.8892393,3133265995.3559928,3188181603.7604966,3247323389.6710143,3162679057.4016824,3159803119.5312824],"mode":"lines+markers","error_y":{"color":"rgba(117,112,179,1)","array":[118868587.4297753,77047025.054881096,178599353.07915279,159220203.93375981,101221457.84278288,93375728.26624836,129129819.55649026,21752782.203332566,36852332.924114347],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0","condition: BPN<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["21","37","53","69","85","101","117","133","149"],"set":"SharedData6599d489","name":"BPN_0","marker":{"color":"rgba(117,112,179,1)","line":{"color":"rgba(117,112,179,1)"}},"textfont":{"color":"rgba(117,112,179,1)"},"error_x":{"color":"rgba(117,112,179,1)"},"line":{"color":"rgba(117,112,179,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3132844442.3958964,3446564057.5816073,3309559839.3255248,3186599900.5776858,3327021667.8003678,3443657277.2990999,3408118006.3211145,3362044992.0545073,3353114081.392293],"mode":"lines+markers","error_y":{"color":"rgba(140,135,191,1)","array":[35363410.411296934,46601324.609418169,732771758.3615967,913984624.85252345,704676996.68025839,893198379.32440782,24048312.713847876,72918149.278363407,23695839.537213851],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1","condition: BPN<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["22","38","54","70","86","102","118","134","150"],"set":"SharedData6599d489","name":"BPN_1","marker":{"color":"rgba(140,135,191,1)","line":{"color":"rgba(140,135,191,1)"}},"textfont":{"color":"rgba(140,135,191,1)"},"error_x":{"color":"rgba(140,135,191,1)"},"line":{"color":"rgba(140,135,191,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3169788563.7645392,3463827281.6955466,3384463040.3551106,3100439288.4792252,3214474684.7173533,3264907087.1511574,3350570825.6565037,3311760731.2849751,3301795662.5240536],"mode":"lines+markers","error_y":{"color":"rgba(163,159,204,1)","array":[153152055.92411214,136043973.64459026,92859125.947958678,90861297.875906348,130634517.47017932,24552185.208444118,121027770.60052603,36142082.905984066,87831611.899055138],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3","condition: BPN<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["23","39","55","71","87","103","119","135","151"],"set":"SharedData6599d489","name":"BPN_3","marker":{"color":"rgba(163,159,204,1)","line":{"color":"rgba(163,159,204,1)"}},"textfont":{"color":"rgba(163,159,204,1)"},"error_x":{"color":"rgba(163,159,204,1)"},"line":{"color":"rgba(163,159,204,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3193596428.8043642,3475383807.9712429,3371646410.6575036,3182755841.5713463,3224755206.3509426,3350623525.3271322,3485211400.9173498,3468031948.0581002,3486841965.4822893],"mode":"lines+markers","error_y":{"color":"rgba(186,183,217,1)","array":[661076357.22061741,862173621.55046034,557318439.56638014,996697566.78069437,18411478.989550512,81544482.149350598,23195572.916289996,170337872.1342496,134157057.22224739],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5","condition: BPN<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["24","40","56","72","88","104","120","136","152"],"set":"SharedData6599d489","name":"BPN_5","marker":{"color":"rgba(186,183,217,1)","line":{"color":"rgba(186,183,217,1)"}},"textfont":{"color":"rgba(186,183,217,1)"},"error_x":{"color":"rgba(186,183,217,1)"},"line":{"color":"rgba(186,183,217,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[2,4,6,8,10,12,14,16,18],"y":[3134647626.3063002,3441182998.2612114,3335085686.4450054,3120061730.379374,3224879388.5561643,3311842373.3844714,3372805905.6414957,3326129182.1998162,3325388707.2324796],"mode":"lines+markers","error_y":{"color":"rgba(209,207,229,1)","array":[98603003.321987554,96458672.838485926,174283153.79814601,13970511.44631014,132872688.77389188,19554137.301838007,118120348.79055753,477983494.51083803,657810920.27889466],"thickness":1,"width":4},"text":["condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean","condition: BPN<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["182","186","190","194","198","202","206","210","214"],"set":"SharedData6599d489","name":"BPN_Mean","marker":{"color":"rgba(209,207,229,1)","line":{"color":"rgba(209,207,229,1)"}},"textfont":{"color":"rgba(209,207,229,1)"},"error_x":{"color":"rgba(209,207,229,1)"},"line":{"color":"rgba(209,207,229,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[198601292.68665713,3214742461.6976686,3564898877.7014027,3786172441.8876071,3473327995.7133455,3591122562.0372801,3649421536.3166628,3793725688.494997,3781954667.5569429,3805519580.0362315,3290039691.2353859,3215973664.5712285,3117869136.5897999],"mode":"lines+markers","error_y":{"color":"rgba(217,95,2,1)","array":[453039322.26643205,902474446.40689826,26447115.544693079,77846173.20624882,88293333.755217269,161960633.58687362,145570035.56735632,145678848.11532149,140500983.11167094,189625302.59956741,22435701.619739406,198273500.56723836,27353060.71287512],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0","condition: BP<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["5","17","33","49","65","81","97","113","129","145","157","165","173"],"set":"SharedData6599d489","name":"BP_0","marker":{"color":"rgba(217,95,2,1)","line":{"color":"rgba(217,95,2,1)"}},"textfont":{"color":"rgba(217,95,2,1)"},"error_x":{"color":"rgba(217,95,2,1)"},"line":{"color":"rgba(217,95,2,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[200995286.75048572,3206379759.3115029,3470169510.9338369,3624572420.921257,3384670205.8329458,3542380816.9849229,3739345361.7516141,4039884997.2104344,4156993144.0933199,4079630706.3377857,3421945308.1714859,3326010268.4409428,3216487901.5534716],"mode":"lines+markers","error_y":{"color":"rgba(223,121,44,1)","array":[139181074.0842368,337982751.97317719,523821291.40859866,375940876.97931576,653893596.41957235,49854689.353290848,110632345.81427069,39386111.51361715,185883779.85219055,183762391.16694456,236651101.16401169,168575505.11079633,245336456.32952222],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1","condition: BP<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["6","18","34","50","66","82","98","114","130","146","158","166","174"],"set":"SharedData6599d489","name":"BP_1","marker":{"color":"rgba(223,121,44,1)","line":{"color":"rgba(223,121,44,1)"}},"textfont":{"color":"rgba(223,121,44,1)"},"error_x":{"color":"rgba(223,121,44,1)"},"line":{"color":"rgba(223,121,44,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[212120368.26134285,3291653888.9975429,3494870203.5149117,3691841888.106493,3406192792.9850116,3600879011.0895658,3770574200.9284887,3962513841.1262598,4026886107.7827058,4121820100.7052627,3554641500.6128855,3501585844.8466287,3369201062.3009572],"mode":"lines+markers","error_y":{"color":"rgba(229,148,86,1)","array":[23119277.633139048,135226917.25279504,42831365.329944201,105305804.19531472,275389678.89071167,439427283.42289919,414276854.49073023,672205404.59710097,39087267.346797086,70855265.487666458,32612409.380274933,126718929.6526676,208069374.35092461],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3","condition: BP<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["7","19","35","51","67","83","99","115","131","147","159","167","175"],"set":"SharedData6599d489","name":"BP_3","marker":{"color":"rgba(229,148,86,1)","line":{"color":"rgba(229,148,86,1)"}},"textfont":{"color":"rgba(229,148,86,1)"},"error_x":{"color":"rgba(229,148,86,1)"},"line":{"color":"rgba(229,148,86,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[211051432.8965143,3395938462.1958284,3671779632.0108485,3925069197.7830963,3616667003.1325483,3753117645.6294255,4004138881.5345602,4314775217.7292433,4845206219.1962461,4920655600.3147945,3806049232.8259859,3586639672.4668713,3256490744.3790998],"mode":"lines+markers","error_y":{"color":"rgba(236,175,128,1)","array":[324009992.85087913,206177058.27697802,457868854.81862766,22987540.841549169,133056758.50401087,35624268.973459743,100322086.68642668,228480783.65711549,405136322.18254346,428706260.53349686,748572180.92157614,23314405.905961294,79360829.26404056],"thickness":1,"width":4},"text":["condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5","condition: BP<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["8","20","36","52","68","84","100","116","132","148","160","168","176"],"set":"SharedData6599d489","name":"BP_5","marker":{"color":"rgba(236,175,128,1)","line":{"color":"rgba(236,175,128,1)"}},"textfont":{"color":"rgba(236,175,128,1)"},"error_x":{"color":"rgba(236,175,128,1)"},"line":{"color":"rgba(236,175,128,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[205692095.14875001,3277178643.0506358,3550429556.0402498,3756913987.1746135,3470214499.4159627,3621875008.9352984,3790869995.1328316,4027724936.1402335,4202760034.6573038,4231906496.8485184,3518168933.2114358,3407552362.581418,3240012211.205832],"mode":"lines+markers","error_y":{"color":"rgba(242,201,170,1)","array":[54943285.261060841,116392769.15849009,200395123.31876677,274678317.09016806,206705961.66961038,457641059.73992646,23405328.795313153,140712817.17943603,40063019.546926618,118158096.12688361,302152031.53705889,101540715.73371868,113281678.35434136],"thickness":1,"width":4},"text":["condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean","condition: BP<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["178","181","185","189","193","197","201","205","209","213","216","218","220"],"set":"SharedData6599d489","name":"BP_Mean","marker":{"color":"rgba(242,201,170,1)","line":{"color":"rgba(242,201,170,1)"}},"textfont":{"color":"rgba(242,201,170,1)"},"error_x":{"color":"rgba(242,201,170,1)"},"line":{"color":"rgba(242,201,170,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[611345268.76561427,5859065642.8223143,7870509131.866786,8902618972.4135647,7787364832.4562769,6561963909.8280802,5599291400.592186,5106784585.6110086,4726117358.9984026,4476645708.4086428,4667347005.4213428,4489530993.8645287,4528942223.8265285],"mode":"lines+markers","error_y":{"color":"rgba(183,91,91,1)","array":[591325754.13248134,10753215.364920089,50110174.397089593,52589618.75858061,166311380.17182228,262429947.40466392,155369801.18487206,169069017.7716381,665253631.80273986,11949654.011522818,24818436.064636242,56865812.981761284,120495992.87543827],"thickness":1,"width":4},"text":["condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0","condition: B<br>fractal: 0"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["1","9","25","41","57","73","89","105","121","137","153","161","169"],"set":"SharedData6599d489","name":"B_0","marker":{"color":"rgba(183,91,91,1)","line":{"color":"rgba(183,91,91,1)"}},"textfont":{"color":"rgba(183,91,91,1)"},"error_x":{"color":"rgba(183,91,91,1)"},"line":{"color":"rgba(183,91,91,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[668980630.45868576,6137399656.5596714,7657069912.1062946,9079982349.5415382,7938228285.845603,6958748839.4119425,6177919726.217886,5744364233.2426996,5288036855.6618376,5014735968.2168427,4677729931.0408573,4530460783.9701004,4685514839.618557],"mode":"lines+markers","error_y":{"color":"rgba(195,118,118,1)","array":[242416350.10385132,192706618.45272657,162599421.29616061,603248782.42864883,8412478.9732017219,12922284.311197491,51221364.825560197,122668163.56562306,17934914.761912879,2509935.9246621397,147792287.67583588,48978948.361952268,35269226.873310141],"thickness":1,"width":4},"text":["condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1","condition: B<br>fractal: 1"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["2","10","26","42","58","74","90","106","122","138","154","162","170"],"set":"SharedData6599d489","name":"B_1","marker":{"color":"rgba(195,118,118,1)","line":{"color":"rgba(195,118,118,1)"}},"textfont":{"color":"rgba(195,118,118,1)"},"error_x":{"color":"rgba(195,118,118,1)"},"line":{"color":"rgba(195,118,118,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[712023408.72187138,6447508953.6505032,7984294509.9913025,9288361505.3109741,8400457905.974391,7433655886.7715712,6541655241.4505939,5851650928.9581146,5835089918.8728056,5232717298.5070486,3791263194.7896428,4147298901.2277145,4382948998.6709146],"mode":"lines+markers","error_y":{"color":"rgba(207,145,145,1)","array":[19156323.85606572,208471699.0951778,46103323.708958536,54875047.52282685,44559720.067549191,551553390.95853019,61972115.983599037,61834229.360822804,18375548.42497129,409422751.90242189,42897770.308907807,57154346.509051256,39021792.099606119],"thickness":1,"width":4},"text":["condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3","condition: B<br>fractal: 3"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["3","11","27","43","59","75","91","107","123","139","155","163","171"],"set":"SharedData6599d489","name":"B_3","marker":{"color":"rgba(207,145,145,1)","line":{"color":"rgba(207,145,145,1)"}},"textfont":{"color":"rgba(207,145,145,1)"},"error_x":{"color":"rgba(207,145,145,1)"},"line":{"color":"rgba(207,145,145,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[643400075.14422858,7179527790.0331059,8742429305.4630337,10661109231.433079,9804161311.412817,9155473145.3063107,8003447380.2846851,6613241210.2552538,6826119858.0177231,6331103372.8117113,4943209829.5096712,5219414802.6491423,5437924102.4784288],"mode":"lines+markers","error_y":{"color":"rgba(219,173,173,1)","array":[398702025.00602037,47601782.176130652,64547617.707937792,44719653.259099759,329326016.31261551,49920625.966299854,78249052.178882346,61046194.958060764,246195174.10694751,56297084.62830776,105653798.29065262,44701915.059945956,242673191.75032747],"thickness":1,"width":4},"text":["condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5","condition: B<br>fractal: 5"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["4","12","28","44","60","76","92","108","124","140","156","164","172"],"set":"SharedData6599d489","name":"B_5","marker":{"color":"rgba(219,173,173,1)","line":{"color":"rgba(219,173,173,1)"}},"textfont":{"color":"rgba(219,173,173,1)"},"error_x":{"color":"rgba(219,173,173,1)"},"line":{"color":"rgba(219,173,173,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,2,4,6,8,10,12,14,16,18,20,22,24],"y":[658937345.77260005,6405875510.7663984,8063575714.8568544,9483018014.6747894,8482553083.9222717,7527460445.3294764,6580578437.1363382,5829010239.5167694,5668840997.8876925,5263800586.9860611,4519887490.1903782,4596676370.4278717,4758832541.1486073],"mode":"lines+markers","error_y":{"color":"rgba(231,200,200,1)","array":[39358775.381385989,160021354.02267122,43667314.45517341,249020920.12898436,39274104.881915592,154055702.66796997,48035666.962550469,181081760.51803631,56422519.678918205,192222473.81015775,42528486.630188666,182019890.72562405,35989555.575039439],"thickness":1,"width":4},"text":["condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean","condition: B<br>fractal: Mean"],"hoverinfo":["text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y","text+x+y"],"type":"scatter","key":["177","179","183","187","191","195","199","203","207","211","215","217","219"],"set":"SharedData6599d489","name":"B_Mean","marker":{"color":"rgba(231,200,200,1)","line":{"color":"rgba(231,200,200,1)"}},"textfont":{"color":"rgba(231,200,200,1)"},"error_x":{"color":"rgba(231,200,200,1)"},"line":{"color":"rgba(231,200,200,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0,"ctGroups":["SharedData6599d489"]},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p>Interactive plot of fluorescence intensity of all conditions per levels of fractal complexity.</p>
+</div>
+</div>
+<ul class="task-list">
+<li><label><input type="checkbox">Show all replicates seperately to make stochasticity more clear</label></li>
+<li><label><input type="checkbox">Normalize to 0 or remove t0 values</label></li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../plateReader/013_BPN_48h-replenish/013-BPN_48h-replenish.html" class="pagination-link" aria-label="013-BPN_48h-replenish">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">013-BPN_48h-replenish</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
