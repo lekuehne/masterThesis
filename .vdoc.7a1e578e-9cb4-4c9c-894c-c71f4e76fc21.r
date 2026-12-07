@@ -401,7 +401,7 @@ wrap_plots(
 #
 #| warning: false
 #| label: fig-OD-fluo-lm-single-dilution_2
-#| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively.
+#| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively. For linear regression coefficients see @tbl-lm_values. 
 #| lightbox:
 #|  group: Bs_logtime
 
@@ -561,6 +561,36 @@ wrap_plots(
 #
 #
 #
+#| label: tbl-lm_values
+#| tbl-cap: Linear regression results for OD$_{600}$ per fluorescence of *B. subtilis* (RFP) and *P. putdia* (GFP) from experiment depicted in @fig-OD-fluo-lm-single-dilution_2 (*B. subtilis* t< 35)
+
+reg_table <- list(B.subtilis = fit_Bs_single_dil, P.putida = fit_Pp_single_dil) %>%
+  imap_dfr(function(fit, name) {
+    co <- tidy(fit)
+    gl <- glance(fit)
+    tibble(
+      Model         = name,
+      Intercept     = co$estimate[1],
+      Intercept_SE  = co$std.error[1],
+      Slope         = co$estimate[2],
+      Slope_SE      = co$std.error[2],
+      Slope_p_value = co$p.value[2],
+      R2            = gl$r.squared,
+      Residual_SE_in_OD   = gl$sigma,
+      n             = gl$nobs
+    )
+  })
+
+# Slope_SE is the standard error of the slope coefficient alone, one number for the whole model. 
+
+kable(reg_table, digits = 6)
+
+broom::tidy(fit_B) |> knitr::kable()
+
+#
+#
+#
+#
 #
 #
 #
@@ -572,6 +602,20 @@ BsLOG004_batch <- exp004 %>%
     (dilution == "10^-2" & between(time, 7, 15))
   )
 
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
+#
 #
 #
 #
@@ -657,8 +701,8 @@ noise_rem_exp013 <- noise_rem_exp013 %>% filter(between(time, 0, 200))
 #
 #
 #
-#| label: 
-#| fig-cap: 
+#| warning: false
+
 ggplot(noise_rem_exp013, aes(x = time, y = OD600_mean_value, colour = condition)) +
     geom_errorbar(
       aes(
@@ -676,6 +720,8 @@ ggplot(noise_rem_exp013, aes(x = time, y = OD600_mean_value, colour = condition)
 #
 #
 #
+#| warning: false
+
 ggplot(noise_rem_exp013, aes(x = time, y = RFP90_mean_value, colour = condition)) +
     geom_errorbar(
       aes(
@@ -693,6 +739,8 @@ ggplot(noise_rem_exp013, aes(x = time, y = RFP90_mean_value, colour = condition)
 #
 #
 #
+#| warning: false
+
 ggplot(noise_rem_exp013, aes(x = time, y = GFP70_mean_value, colour = condition)) +
     geom_errorbar(
       aes(
@@ -712,16 +760,132 @@ ggplot(noise_rem_exp013, aes(x = time, y = GFP70_mean_value, colour = condition)
 #
 #
 #
+#| echo: true
+
+slope_R <- coef(fit_Bs_single_dil)[["mean_R"]]
+slope_G <- coef(fit_Pp_single_dil)[["mean_G"]]
+
+co_cul_exp013 <- noise_rem_exp013 %>% 
+  filter(condition %in% c("BN", "BPN", "BP", "PN")) %>%
+  mutate(
+    OD_RFP_derived = predict(fit_Bs_single_dil, newdata = data.frame(mean_R = RFP90_mean_value)),
+    OD_GFP_derived = predict(fit_Pp_single_dil, newdata = data.frame(mean_G = GFP70_mean_value)),
+    OD_total       = OD600_mean_value,
+
+    # calibration uncertainty (from the regression)
+    OD_RFP_cal_se = predict(fit_Bs_single_dil, newdata = data.frame(mean_R = RFP90_mean_value), se.fit = TRUE)$se.fit, # [^1]
+    OD_GFP_cal_se = predict(fit_Pp_single_dil, newdata = data.frame(mean_G = GFP70_mean_value), se.fit = TRUE)$se.fit, #*
+
+    # measurement uncertainty, propagated through the slope
+    OD_RFP_meas_se = abs(slope_R) * RFP90_se,
+    OD_GFP_meas_se = abs(slope_G) * GFP70_se, 
+    # The derived OD is a linear function of fluorescence: OD = intercept + slope * RFP. 
+    # For a linear function, an error in the input is multiplied by the slope: SE(OD) = |slope| * SE(RFP)
+
+    # combined
+    OD_RFP_se = sqrt(OD_RFP_meas_se^2 + OD_RFP_cal_se^2),
+    OD_GFP_se = sqrt(OD_GFP_meas_se^2 + OD_GFP_cal_se^2)
+  )
+
+# [^1]:
+# $se.fit is the standard error of the predicted mean OD at each fluorescence value. It combines the uncertainty of both the intercept and the slope (including their correlation), so it gives one value per row, and it changes with the input. 
+# Formula for a simple regression:
+# se.fit(x) = sigma * sqrt(1/n + (x - mean(x_cal))^2 / Sxx)
+# where sigma is the residual SE, n the number of calibration points, and Sxx the sum of squared deviations of the calibration x values.
+# Consequences: 
+# se.fit is smallest at the mean of the calibration fluorescence and grows as you move away from it, so it is large for extrapolated values.At x = mean(x_cal), se.fit equals sigma / sqrt(n), which is not the slope SE. Slope SE (sigma / sqrt(Sxx)) only describes the slope, so it can't replace se.fit for predictions.
+
+
 #
 #
 #
-#
-#
-#
-#
-#
-#
-#
+#| label: fig-plot_co_OD
+#| fig-cap: Co-culture in well-mixed conditions with media replenishment/culture dilution every 48 h. **Solid lines** = total OD$_{600}$, **dashed** = OD contribution from *B. subtilis* as inferred from RFP fluorescence intensity, **dotted** = OD Contribution from *P. putida* as inferred from GFP fluorescence intensity.
+
+plot_co_OD <- ggplot() +
+# Total OD
+  geom_line(
+    data = noise_rem_exp013,
+    mapping = aes(x = time, y = OD600_mean_value,
+    colour = condition
+   )
+  ) +
+  geom_errorbar(
+    data = noise_rem_exp013,
+    mapping = aes(
+      x = time,
+      colour = condition,
+      ymin = (OD600_mean_value - OD600_se),
+      ymax = (OD600_mean_value + OD600_se)
+    ), width = 0
+  ) +
+
+# OD contribution RFP
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
+    mapping = aes(x = time, y = OD_RFP_derived,
+    colour = condition
+    ),
+    linetype = "dashed"
+  ) +
+  geom_errorbar(
+    data = co_cul_exp013,
+    mapping = aes(
+      x = time,
+      colour = condition,
+      ymin = (OD_RFP_derived - OD_RFP_se),
+      ymax = (OD_RFP_derived + OD_RFP_se)
+    ), 
+    linetype = "dashed",
+    width = 0
+  ) +
+
+#library(ggpattern)
+#geom_ribbon_pattern(
+#  data = co_cul_exp013,
+#    mapping = aes(
+#      x = time,
+#      colour = condition,
+#      ymin = (OD_RFP_derived - OD_RFP_se),
+#      ymax = (OD_RFP_derived + OD_RFP_se)
+#    ), 
+#    pattern = "stripe",
+#    fill = "white",
+#    colour = "black",
+#    pattern_colour = "black",
+#    pattern_density = 0.3,
+#    pattern_spacing = 0.03
+#  ) +
+
+
+# OD contribution GFP
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
+    mapping = aes(
+      x = time, 
+      y = OD_GFP_derived,
+      colour = condition
+    ),
+    linetype = "dotted"
+  ) +
+  geom_errorbar(
+    data = co_cul_exp013,
+    mapping = aes(
+      x = time,
+      colour = condition,
+      ymin = (OD_GFP_derived - OD_GFP_se),
+      ymax = (OD_GFP_derived + OD_GFP_se)
+    ), 
+    linetype = "dotted",
+    width = 0
+  ) +
+
+  scale_col_cond +
+  labs(x = "Time [h]", y = expression("OD"[600])) +
+  theme_classic()
+
+ggplotly(plot_co_OD)
+
 #
 #
 #
