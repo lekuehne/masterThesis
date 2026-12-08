@@ -193,6 +193,8 @@ BS_clean <- read.csv("df_before-dilution.csv") %>% filter(well == "A...9")
 #| lightbox:
 #|   group: tab
 
+source("colour_scales.R")
+
 OD_b <- summary_A_df %>% 
   filter(wavelength %in% c("OD600")) %>% 
   ggplot() +
@@ -203,6 +205,7 @@ OD_b <- summary_A_df %>%
                 width = 0.5) + 
   geom_line(data = BS_clean %>% filter(wavelength == "OD600"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y = "RFP", x = "time [h]")
 
@@ -240,6 +243,7 @@ GFP <- summary_A_df %>%
   geom_errorbar( aes(ymin = mean_value - se, ymax = mean_value + se), width = 0.5 ) + 
   geom_line(data = BS_clean %>% filter(wavelength == "GFP70"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y="GFP", x="time [h]")
 
@@ -265,6 +269,7 @@ RFP_b <- summary_A_df %>%
                 width = 0.5) + 
   geom_line(data = BS_clean %>% filter(wavelength == "RFP90"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y = "RFP", x = "time [h]")
 
@@ -299,6 +304,7 @@ OD_b <- summary_B_df %>%
                 width = 0.5) + 
   geom_line(data = BS_clean %>% filter(wavelength == "OD600"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y = "RFP", x = "time [h]")
 
@@ -322,6 +328,7 @@ GFP <- summary_B_df %>%
   geom_errorbar( aes(ymin = mean_value - se, ymax = mean_value + se), width = 0.5 ) + 
   geom_line(data = BS_clean %>% filter(wavelength == "GFP70"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y="GFP", x="time [h]")
 
@@ -347,6 +354,7 @@ RFP_b <- summary_B_df %>%
                 width = 0.5) + 
   geom_line(data = BS_clean %>% filter(wavelength == "RFP90"),
             aes(x = time, y = value, color = condition), linetype = "dashed") +
+  scale_col_cond +
   theme_classic() +
   labs(y = "RFP", x = "time [h]")
 
