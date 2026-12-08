@@ -22,6 +22,7 @@ library(scales)
 library(broom)
 library(purrr)
 library(knitr)
+library(crosstalk)
 ```
 
 # Correlating fluorescence intensity to OD$_{600}$
@@ -784,7 +785,7 @@ slope_R <- coef(fit_Bs_single_dil)[["mean_R"]]
 slope_G <- coef(fit_Pp_single_dil)[["mean_G"]]
 
 co_cul_exp013 <- noise_rem_exp013 %>% 
-  filter(condition %in% c("BN", "BPN", "BP", "PN")) %>%
+  filter(condition %in% c("BN", "BPN", "BP", "PN", "B", "P")) %>%
   mutate(
     OD_RFP_derived = predict(fit_Bs_single_dil, newdata = data.frame(mean_R = RFP90_mean_value)),
     OD_GFP_derived = predict(fit_Pp_single_dil, newdata = data.frame(mean_G = GFP70_mean_value)),
@@ -822,15 +823,10 @@ co_cul_exp013 <- noise_rem_exp013 %>%
 ```{r}
 #| label: fig-plot_co_OD_1
 #| fig-cap: Co-culture in well-mixed conditions with media replenishment/culture dilution every 48 h. **Solid lines** = total OD$_{600}$, **dashed** = OD contribution from *B. subtilis* as inferred from RFP fluorescence intensity, **dotted** = OD Contribution from *P. putida* as inferred from GFP fluorescence intensity. Errorbars for inferred OD values are combined independent standard errors from the fluorescence measurement and linear regression.
+#| warning: false
 
 plot_co_OD <- ggplot() +
 # Total OD
-  geom_line(
-    data = noise_rem_exp013,
-    mapping = aes(x = time, y = OD600_mean_value,
-    colour = condition
-   )
-  ) +
   geom_errorbar(
     data = noise_rem_exp013,
     mapping = aes(
@@ -840,15 +836,14 @@ plot_co_OD <- ggplot() +
       ymax = (OD600_mean_value + OD600_se)
     ), width = 0
   ) +
+  geom_line(
+    data = noise_rem_exp013,
+    mapping = aes(x = time, y = OD600_mean_value,
+    colour = condition
+   )
+  ) +
 
 # OD contribution RFP
-  geom_line(
-    data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
-    mapping = aes(x = time, y = OD_RFP_derived,
-    colour = condition
-    ),
-    linetype = "dashed"
-  ) +
   geom_errorbar(
     data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
     mapping = aes(
@@ -859,6 +854,13 @@ plot_co_OD <- ggplot() +
     ), 
     linetype = "dashed",
     width = 0
+  ) +
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
+    mapping = aes(x = time, y = OD_RFP_derived,
+    colour = condition
+    ),
+    linetype = "dashed"
   ) +
 
 #library(ggpattern)
@@ -880,15 +882,6 @@ plot_co_OD <- ggplot() +
 
 
 # OD contribution GFP
-  geom_line(
-    data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
-    mapping = aes(
-      x = time, 
-      y = OD_GFP_derived,
-      colour = condition
-    ),
-    linetype = "dotted"
-  ) +
   geom_errorbar(
     data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
     mapping = aes(
@@ -899,6 +892,15 @@ plot_co_OD <- ggplot() +
     ), 
     linetype = "dotted",
     width = 0
+  ) +
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
+    mapping = aes(
+      x = time, 
+      y = OD_GFP_derived,
+      colour = condition
+    ),
+    linetype = "dotted"
   ) +
 
   scale_col_cond +
@@ -913,15 +915,10 @@ ggplotly(plot_co_OD)
 ```{r}
 #| label: fig-plot_co_OD_2
 #| fig-cap: Co-culture in well-mixed conditions with media replenishment/culture dilution every 48 h. **Solid lines** = total OD$_{600}$, **dashed** = OD contribution from *B. subtilis* as inferred from RFP fluorescence intensity, **dotted** = OD Contribution from *P. putida* as inferred from GFP fluorescence intensity. Errorbars for standard errors from the ODOD$_{600}$ measurement (for total OD) or from the fluorescence measurement the OD$_{600}$ was derive drom (dotted and dashed lines).
+#| warning: false
 
 plot_co_OD <- ggplot() +
 # Total OD
-  geom_line(
-    data = noise_rem_exp013,
-    mapping = aes(x = time, y = OD600_mean_value,
-    colour = condition
-   )
-  ) +
   geom_errorbar(
     data = noise_rem_exp013,
     mapping = aes(
@@ -931,15 +928,14 @@ plot_co_OD <- ggplot() +
       ymax = (OD600_mean_value + OD600_se)
     ), width = 0
   ) +
+  geom_line(
+    data = noise_rem_exp013,
+    mapping = aes(x = time, y = OD600_mean_value,
+    colour = condition
+   )
+  ) +
 
 # OD contribution RFP
-  geom_line(
-    data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
-    mapping = aes(x = time, y = OD_RFP_derived,
-    colour = condition
-    ),
-    linetype = "dashed"
-  ) +
   geom_errorbar(
     data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
     mapping = aes(
@@ -951,17 +947,15 @@ plot_co_OD <- ggplot() +
     linetype = "dashed",
     width = 0
   ) +
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BN", "BP", "BPN")),
+    mapping = aes(x = time, y = OD_RFP_derived,
+    colour = condition
+    ),
+    linetype = "dashed"
+  ) +
 
 # OD contribution GFP
-  geom_line(
-    data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
-    mapping = aes(
-      x = time, 
-      y = OD_GFP_derived,
-      colour = condition
-    ),
-    linetype = "dotted"
-  ) +
   geom_errorbar(
     data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
     mapping = aes(
@@ -973,6 +967,15 @@ plot_co_OD <- ggplot() +
     linetype = "dotted",
     width = 0
   ) +
+  geom_line(
+    data = co_cul_exp013 %>% filter(condition %in% c("BPN", "BP", "PN")),
+    mapping = aes(
+      x = time, 
+      y = OD_GFP_derived,
+      colour = condition
+    ),
+    linetype = "dotted"
+  ) +
 
   scale_col_cond +
   labs(x = "Time [h]", y = expression("OD"[600])) +
@@ -982,6 +985,67 @@ ggplotly(plot_co_OD)
 
 ```
 :::
+
+### Interactive plotting of OD contributions in co-culture
+
+```{r}
+#| label: interact-od
+#| fig-cap: Total OD600 and derived RFP/GFP contributions per condition.
+#| warning: false
+
+
+library(crosstalk)
+
+# 1. Bring all three curves into one long table
+pick <- function(df, type, y, err) {
+  df %>%
+    ungroup() %>%
+    transmute(time, condition = as.character(condition),
+              type = type, value = {{ y }}, se = {{ err }})
+}
+
+od <- bind_rows(
+  pick(noise_rem_exp013, "Total", OD600_mean_value, OD600_se),
+  pick(filter(co_cul_exp013, condition %in% c("BN", "BP", "BPN", "B")),
+       "RFP", OD_RFP_derived, OD_RFP_meas_se),
+  pick(filter(co_cul_exp013, condition %in% c("BPN", "BP", "PN", "P")),
+       "GFP", OD_GFP_derived, OD_GFP_meas_se)
+) %>%
+  mutate(type = factor(type, levels = c("Total", "RFP", "GFP"))) %>%
+  arrange(condition, type, time)
+
+# 2. Reuse the colours from your scale_col_cond
+built <- ggplot_build(
+  ggplot(od, aes(time, value, colour = condition)) + geom_point() + scale_col_cond
+)
+pal <- setNames(built$data[[1]]$colour, od$condition)
+pal <- pal[!duplicated(names(pal))]
+
+# 3. Shared data, plot and checkboxes
+sd <- SharedData$new(od)
+
+p <- plot_ly(
+  sd,
+  x = ~time, y = ~value,
+  color = ~condition, colors = pal,
+  linetype = ~type, linetypes = c(Total = "solid", RFP = "dash", GFP = "dot"),
+  type = "scatter", mode = "lines",
+  error_y = ~list(array = se, thickness = 1, width = 0)
+) %>%
+  layout(
+    xaxis = list(title = "Time [h]"),
+    yaxis = list(title = "OD<sub>600</sub>")
+  )
+
+bscols(
+  widths = c(2, 10),
+  list(
+    filter_checkbox("od_cond", "Condition", sd, ~condition),
+    filter_checkbox("od_type", "OD type", sd, ~type)
+  ),
+  p
+)
+```
 
 # Lotka Volterra modeling of complex community as three species co-culture
 
