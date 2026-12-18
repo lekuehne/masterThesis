@@ -736,6 +736,8 @@ Table&nbsp;1: Linear regression results for OD<span class="math inline">\(_{600}
 </section>
 </div><section id="od_600-vs.-fluorescence-linear-regression-from-pre-post-exp013-data" class="level2">
 <h2 class="anchored" data-anchor-id="od_600-vs.-fluorescence-linear-regression-from-pre-post-exp013-data">OD<span class="math inline">\(_{600}\)</span> vs.&nbsp;fluorescence linear regression (from pre + post exp013 data)</h2>
+<section id="free-y-intercept" class="level3">
+<h3 class="anchored" data-anchor-id="free-y-intercept">Free y-intercept</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -755,13 +757,11 @@ Table&nbsp;1: Linear regression results for OD<span class="math inline">\(_{600}
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>fit_Pp <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> mean_G, <span class="at">data =</span> Pp_lm_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<section id="free-y-intercept" class="level3">
-<h3 class="anchored" data-anchor-id="free-y-intercept">Free y-intercept</h3>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-1.png" class="img-fluid figure-img" width="672" alt="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."></a></p>
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-1.png" class="lightbox" data-gallery="Bs_logtime" title="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-1.png" class="img-fluid figure-img" width="672" alt="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."></a></p>
 <figcaption>Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively.</figcaption>
 </figure>
 </div>
@@ -831,49 +831,289 @@ Table&nbsp;2: Linear regression results for OD<span class="math inline">\(_{600}
 </div>
 </div>
 </section>
+<section id="forced-y-intercept-0" class="level3">
+<h3 class="anchored" data-anchor-id="forced-y-intercept-0">Forced y-intercept = 0</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regressions: OD over fluorescence</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit_Bs_0 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> mean_R, <span class="at">data =</span> Bs_lm_df)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>fit_Pp_0 <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> mean_G, <span class="at">data =</span> Pp_lm_df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-forced-y-1.png" class="lightbox" data-gallery="Bs_logtime" title="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions with y-intercept forced through 0. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-forced-y-1.png" class="img-fluid figure-img" width="672" alt="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions with y-intercept forced through 0. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively."></a></p>
+<figcaption>Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions with <strong>y-intercept forced through 0</strong>. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-lm_values_3" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lm_values_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Linear regression results for OD<span class="math inline">\(_{600}\)</span> per fluorescence of <em>B. subtilis</em> (RFP) and <em>P. putdia</em> (GFP) from experiment depicted in <span class="citation" data-cites="OD-vs-fluo-lm-forced-y">@OD-vs-fluo-lm-forced-y</span>.
+</figcaption>
+<div aria-describedby="tbl-lm_values_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Intercept</th>
+<th style="text-align: right;">Intercept_SE</th>
+<th style="text-align: right;">Slope</th>
+<th style="text-align: right;">Slope_SE</th>
+<th style="text-align: right;">Slope_p_value</th>
+<th style="text-align: right;">R2</th>
+<th style="text-align: right;">Residual_SE_in_OD</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B.subtilis</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000034</td>
+<td style="text-align: right;">3e-06</td>
+<td style="text-align: right;">5.4e-05</td>
+<td style="text-align: right;">0.969950</td>
+<td style="text-align: right;">0.087109</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P.putida</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000103</td>
+<td style="text-align: right;">4e-06</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.991183</td>
+<td style="text-align: right;">0.102077</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="substracting-m9-noise-and-difference-from-theoretical-od_600-at-t0-inoculation-frequency-before-linear-regression" class="level3">
+<h3 class="anchored" data-anchor-id="substracting-m9-noise-and-difference-from-theoretical-od_600-at-t0-inoculation-frequency-before-linear-regression">Substracting M9 noise AND difference from theoretical OD<span class="math inline">\(_{600}\)</span> at t0 (inoculation frequency) before linear regression</h3>
+<p><span class="math display">\[
+OD_{\text{norm}} = OD_{\text{measured}} -
+(f_{\text{inoculation}} - OD_{t=0})
+\]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inoculation frequencies for different conditions</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>cond <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"BN"</span>, <span class="st">"N"</span>, <span class="st">"BPN"</span>, <span class="st">"BP"</span>, <span class="st">"PN"</span>, <span class="st">"P"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.001</span>, <span class="fl">0.002</span>, <span class="fl">0.001</span>, <span class="fl">0.002001</span>, <span class="fl">0.001001</span>, <span class="fl">0.001001</span>, <span class="fl">0.000001</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>t0_fq <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">condition =</span> cond, <span class="at">inoculation_frequency =</span> fq)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Shift dataset by subtracting difference between minimum OD at t0 and calculated inoculation frequency for each condition </span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>exp013_pre.norm <span class="ot">&lt;-</span> noise_rem_exp013_pre <span class="sc">%&gt;%</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(t0_fq, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"condition"</span> <span class="ot">=</span> <span class="st">"condition"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(condition) <span class="sc">%&gt;%</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">t0_measured =</span> <span class="fu">min</span>(mean_OD[time <span class="sc">==</span> <span class="dv">0</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">correction =</span> inoculation_frequency <span class="sc">-</span> t0_measured,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_OD =</span> mean_OD <span class="sc">+</span> correction</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>exp013_post.norm <span class="ot">&lt;-</span> noise_rem_exp013_post <span class="sc">%&gt;%</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(t0_fq, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"condition"</span> <span class="ot">=</span> <span class="st">"condition"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(condition) <span class="sc">%&gt;%</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">t0_measured =</span> <span class="fu">min</span>(mean_OD[time <span class="sc">==</span> <span class="dv">0</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">correction =</span> inoculation_frequency <span class="sc">-</span> t0_measured,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_OD =</span> mean_OD <span class="sc">+</span> correction</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine pre and post dilution datasets</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>combined.norm <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre  =</span> exp013_pre.norm,</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">post =</span> exp013_post.norm,</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">.id  =</span> <span class="st">"measurement"</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Select stationary phase time points</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>Bs_lm_df_norm <span class="ot">&lt;-</span> combined.norm <span class="sc">%&gt;%</span> <span class="fu">filter</span>(condition <span class="sc">==</span> <span class="st">"B"</span>, <span class="fu">between</span>(time, <span class="dv">60</span>, <span class="dv">200</span>))</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>Pp_lm_df_norm <span class="ot">&lt;-</span> combined.norm <span class="sc">%&gt;%</span> <span class="fu">filter</span>(condition <span class="sc">==</span> <span class="st">"P"</span>, <span class="fu">between</span>(time, <span class="dv">10</span>, <span class="dv">200</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Force intercept = 0</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Free intercept</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regressions: OD over fluorescence</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fitBs0_norm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> mean_R, <span class="at">data =</span> Bs_lm_df_norm)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>fitPp0_norm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> mean_G, <span class="at">data =</span> Pp_lm_df_norm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-0-norm-1.png" class="lightbox" data-gallery="Bs_logtime" title="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions with y-intercept forced through 0. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD_{600} at t0)"><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-0-norm-1.png" class="img-fluid figure-img" width="672" alt="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions with y-intercept forced through 0. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD_{600} at t0)"></a></p>
+<figcaption>Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions with <strong>y-intercept forced through 0</strong>. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD<span class="math inline">\(_{600}\)</span> at t0)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear regressions: OD over fluorescence</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>fitBs_norm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> mean_R, <span class="at">data =</span> Bs_lm_df_norm)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fitPp_norm <span class="ot">&lt;-</span> <span class="fu">lm</span>(mean_OD <span class="sc">~</span> mean_G, <span class="at">data =</span> Pp_lm_df_norm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-norm-1.png" class="lightbox" data-gallery="Bs_logtime" title="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD_{600} at t0). Free y-intercept."><img src="Community_contributions_in_well-mixed_co-culture_files/figure-html/OD-vs-fluo-lm-free-y-norm-1.png" class="img-fluid figure-img" width="672" alt="Linear correlation of OD_{600} over fluorescence intensity (GFP, RFP) during log-phase growth in a monoculture batch experiment for (A) B. subtilis and (C) P. putida under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels (C) and (D). Inoculation frequencies were OD_{600} = 10^{-3} for B. subtilis and 10^{-6} for P. putida, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD_{600} at t0). Free y-intercept."></a></p>
+<figcaption>Linear correlation of OD<span class="math inline">\(_{600}\)</span> over fluorescence intensity (GFP, RFP) during <span class="math inline">\(log\)</span>-phase growth in a monoculture batch experiment for <strong>(A)</strong> <em>B. subtilis</em> and <strong>(C)</strong> <em>P. putida</em> under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels <strong>(C)</strong> and <strong>(D)</strong>. Inoculation frequencies were OD<span class="math inline">\(_{600}\)</span> = <span class="math inline">\(10^{-3}\)</span> for <em>B. subtilis</em> and <span class="math inline">\(10^{-6}\)</span> for <em>P. putida</em>, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD<span class="math inline">\(_{600}\)</span> at t0). <strong>Free y-intercept.</strong></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-lm_values_4" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lm_values_4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Linear regression results for OD<span class="math inline">\(_{600}\)</span> per fluorescence of <em>B. subtilis</em> (RFP) and <em>P. putdia</em> (GFP) from experiment depicted in <span class="citation" data-cites="OD-vs-fluo-lm-0-norm">@OD-vs-fluo-lm-0-norm</span>.
+</figcaption>
+<div aria-describedby="tbl-lm_values_4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Intercept</th>
+<th style="text-align: right;">Intercept_SE</th>
+<th style="text-align: right;">Slope</th>
+<th style="text-align: right;">Slope_SE</th>
+<th style="text-align: right;">Slope_p_value</th>
+<th style="text-align: right;">R2</th>
+<th style="text-align: right;">Residual_SE_in_OD</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B.subtilis</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">3.2e-05</td>
+<td style="text-align: right;">2e-06</td>
+<td style="text-align: right;">2.7e-05</td>
+<td style="text-align: right;">0.977082</td>
+<td style="text-align: right;">0.070779</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P.putida</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">9.9e-05</td>
+<td style="text-align: right;">3e-06</td>
+<td style="text-align: right;">0.0e+00</td>
+<td style="text-align: right;">0.995134</td>
+<td style="text-align: right;">0.072903</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
 </section><section id="calculate-contributing-od-from-fluorescence-regression" class="level2">
 <h2 class="anchored" data-anchor-id="calculate-contributing-od-from-fluorescence-regression">Calculate contributing OD from fluorescence regression</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>slope_R <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_Bs)[[<span class="st">"mean_R"</span>]]</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>slope_G <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_Pp)[[<span class="st">"mean_G"</span>]]</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>co_cul_exp013 <span class="ot">&lt;-</span> noise_rem_exp013_pre <span class="sc">%&gt;%</span> </span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(condition <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"BN"</span>, <span class="st">"BPN"</span>, <span class="st">"BP"</span>, <span class="st">"PN"</span>, <span class="st">"B"</span>, <span class="st">"P"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_derived =</span> <span class="fu">predict</span>(fit_Bs, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R)),</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_derived =</span> <span class="fu">predict</span>(fit_Pp, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G)),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_total       =</span> mean_OD,</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calibration uncertainty (from the regression)</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_cal_se =</span> <span class="fu">predict</span>(fit_Bs, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit, <span class="co"># [^1]</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_cal_se =</span> <span class="fu">predict</span>(fit_Pp, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit, <span class="co">#*</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># measurement uncertainty, propagated through the slope</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_meas_se =</span> <span class="fu">abs</span>(slope_R) <span class="sc">*</span> se_R,</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_meas_se =</span> <span class="fu">abs</span>(slope_G) <span class="sc">*</span> se_G, </span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The derived OD is a linear function of fluorescence: OD = intercept + slope * RFP. </span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># For a linear function, an error in the input is multiplied by the slope: SE(OD) = |slope| * SE(RFP)</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># combined</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_se =</span> <span class="fu">sqrt</span>(OD_RFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_RFP_cal_se<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_se =</span> <span class="fu">sqrt</span>(OD_GFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_GFP_cal_se<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co"># [^1]:</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="co"># $se.fit is the standard error of the predicted mean OD at each fluorescence value. It combines the uncertainty of both the intercept and the slope (including their correlation), so it gives one value per row, and it changes with the input. </span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Formula for a simple regression:</span></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="co"># se.fit(x) = sigma * sqrt(1/n + (x - mean(x_cal))^2 / Sxx)</span></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co"># where sigma is the residual SE, n the number of calibration points, and Sxx the sum of squared deviations of the calibration x values.</span></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Consequences: </span></span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co"># se.fit is smallest at the mean of the calibration fluorescence and grows as you move away from it, so it is large for extrapolated values.At x = mean(x_cal), se.fit equals sigma / sqrt(n), which is not the slope SE. Slope SE (sigma / sqrt(Sxx)) only describes the slope, so it can't replace se.fit for predictions.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>slope_R <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_Bs)[[<span class="st">"mean_R"</span>]]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>slope_G <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_Pp)[[<span class="st">"mean_G"</span>]]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>co_cul_exp013 <span class="ot">&lt;-</span> noise_rem_exp013_pre <span class="sc">%&gt;%</span> </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(condition <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"BN"</span>, <span class="st">"BPN"</span>, <span class="st">"BP"</span>, <span class="st">"PN"</span>, <span class="st">"B"</span>, <span class="st">"P"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_derived =</span> <span class="fu">predict</span>(fit_Bs, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R)),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_derived =</span> <span class="fu">predict</span>(fit_Pp, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G)),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_total       =</span> mean_OD,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calibration uncertainty (from the regression)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_cal_se =</span> <span class="fu">predict</span>(fit_Bs, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit, <span class="co"># [^1]</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_cal_se =</span> <span class="fu">predict</span>(fit_Pp, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit, <span class="co">#*</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># measurement uncertainty, propagated through the slope</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_meas_se =</span> <span class="fu">abs</span>(slope_R) <span class="sc">*</span> se_R,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_meas_se =</span> <span class="fu">abs</span>(slope_G) <span class="sc">*</span> se_G, </span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The derived OD is a linear function of fluorescence: OD = intercept + slope * RFP. </span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># For a linear function, an error in the input is multiplied by the slope: SE(OD) = |slope| * SE(RFP)</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># combined</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_se =</span> <span class="fu">sqrt</span>(OD_RFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_RFP_cal_se<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_se =</span> <span class="fu">sqrt</span>(OD_GFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_GFP_cal_se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="co"># [^1]:</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="co"># $se.fit is the standard error of the predicted mean OD at each fluorescence value. It combines the uncertainty of both the intercept and the slope (including their correlation), so it gives one value per row, and it changes with the input. </span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Formula for a simple regression:</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="co"># se.fit(x) = sigma * sqrt(1/n + (x - mean(x_cal))^2 / Sxx)</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="co"># where sigma is the residual SE, n the number of calibration points, and Sxx the sum of squared deviations of the calibration x values.</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Consequences: </span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="co"># se.fit is smallest at the mean of the calibration fluorescence and grows as you move away from it, so it is large for extrapolated values.At x = mean(x_cal), se.fit equals sigma / sqrt(n), which is not the slope SE. Slope SE (sigma / sqrt(Sxx)) only describes the slope, so it can't replace se.fit for predictions.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Combined error</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Fluorescence error only</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Combined error</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Fluorescence error only</a></li></ul>
 <div class="tab-content">
-<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
+<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <div id="fig-plot_co_OD_1" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -888,7 +1128,7 @@ Figure&nbsp;4: Co-culture in well-mixed conditions with media replenishment/cult
 </div>
 </div>
 </div>
-<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
+<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
 <div class="cell">
 <div id="fig-plot_co_OD_2" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -907,6 +1147,9 @@ Figure&nbsp;5: Co-culture in well-mixed conditions with media replenishment/cult
 </div>
 <section id="interactive-plotting-of-od-contributions-in-co-culture" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-plotting-of-od-contributions-in-co-culture">Interactive plotting of OD contributions in co-culture</h3>
+</section>
+</section><section id="m9-noise-correction-only-free-y-intercept" class="level2">
+<h2 class="anchored" data-anchor-id="m9-noise-correction-only-free-y-intercept">M9 noise correction only, free y-intercept</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="container-fluid crosstalk-bscols">
@@ -1012,14 +1255,140 @@ Figure&nbsp;5: Co-culture in well-mixed conditions with media replenishment/cult
 <p>Total OD600 and derived RFP/GFP contributions per condition.</p>
 </div>
 </div>
-<ul>
-<li><p>[] Use data from exp012 stationary phase before AND after dilution for linear regression</p></li>
-<li><p>[] Force intercept through 0</p></li>
-<li><p>[] Apply M9 substraction before calculating regression curve (if at all)</p></li>
-<li><p>[] Alternatively substract difference between measured OD at t0 from calculated OD t0 (inoculation frequency) from all values</p></li>
-<li><p>[] Try both t0 and</p></li>
-</ul>
-</section>
+</section><section id="m9-noise-corr.-independent-error-addition---inoculation-frequency-corr.---regression-calc.-fixed-y-intercept---fluorescence-to-od-contribution-combined-error-form-fluo-measurement-linear-regression" class="level2">
+<h2 class="anchored" data-anchor-id="m9-noise-corr.-independent-error-addition---inoculation-frequency-corr.---regression-calc.-fixed-y-intercept---fluorescence-to-od-contribution-combined-error-form-fluo-measurement-linear-regression">M9 noise corr. (+ independent error addition) -&gt; inoculation frequency corr. -&gt; regression calc. (fixed y-intercept) -&gt; Fluorescence to OD contribution (combined error form fluo measurement &amp; linear regression)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>slope_R <span class="ot">&lt;-</span> <span class="fu">coef</span>(fitBs_norm)[[<span class="st">"mean_R"</span>]]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>slope_G <span class="ot">&lt;-</span> <span class="fu">coef</span>(fitPp_norm)[[<span class="st">"mean_G"</span>]]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>co_cul_exp013 <span class="ot">&lt;-</span> exp013_pre.norm <span class="sc">%&gt;%</span> </span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(condition <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"BN"</span>, <span class="st">"BPN"</span>, <span class="st">"BP"</span>, <span class="st">"PN"</span>, <span class="st">"B"</span>, <span class="st">"P"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_derived =</span> <span class="fu">predict</span>(fitBs_norm, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R)),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_derived =</span> <span class="fu">predict</span>(fitPp_norm, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G)),</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_total       =</span> mean_OD,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calibration uncertainty (from the regression)</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_cal_se =</span> <span class="fu">predict</span>(fitBs_norm, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_R =</span> mean_R), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_cal_se =</span> <span class="fu">predict</span>(fitPp_norm, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">mean_G =</span> mean_G), <span class="at">se.fit =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>se.fit,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># measurement uncertainty, propagated through the slope</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_meas_se =</span> <span class="fu">abs</span>(slope_R) <span class="sc">*</span> se_R,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_meas_se =</span> <span class="fu">abs</span>(slope_G) <span class="sc">*</span> se_G, </span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># combined</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_RFP_se =</span> <span class="fu">sqrt</span>(OD_RFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_RFP_cal_se<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">OD_GFP_se =</span> <span class="fu">sqrt</span>(OD_GFP_meas_se<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> OD_GFP_cal_se<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-2">
+<div id="od_cond" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="od_cond">Condition</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="B">
+<span>B</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="BN">
+<span>BN</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="BP">
+<span>BP</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="BPN">
+<span>BPN</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="N">
+<span>N</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="P">
+<span>P</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_cond" value="PN">
+<span>PN</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="od_cond">{
+  "map": {
+    "B": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+    "BN": ["11", "12", "13", "14", "15", "16", "17", "18", "19", "20"],
+    "BP": ["21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35"],
+    "BPN": ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50"],
+    "N": ["51", "52", "53", "54", "55"],
+    "P": ["56", "57", "58", "59", "60", "61", "62", "63", "64", "65"],
+    "PN": ["66", "67", "68", "69", "70", "71", "72", "73", "74", "75"]
+  },
+  "group": ["SharedData275a5265"]
+}</script>
+</div>
+<div id="od_type" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="od_type">OD type</label>
+<div class="crosstalk-options-group">
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_type" value="Total">
+<span>Total</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_type" value="RFP">
+<span>RFP</span>
+</label>
+</div>
+<div class="checkbox">
+<label>
+<input type="checkbox" name="od_type" value="GFP">
+<span>GFP</span>
+</label>
+</div>
+</div>
+<script type="application/json" data-for="od_type">{
+  "map": {
+    "Total": ["1", "2", "3", "4", "5", "11", "12", "13", "14", "15", "21", "22", "23", "24", "25", "36", "37", "38", "39", "40", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "66", "67", "68", "69", "70"],
+    "RFP": ["6", "7", "8", "9", "10", "16", "17", "18", "19", "20", "26", "27", "28", "29", "30", "41", "42", "43", "44", "45"],
+    "GFP": ["31", "32", "33", "34", "35", "46", "47", "48", "49", "50", "61", "62", "63", "64", "65", "71", "72", "73", "74", "75"]
+  },
+  "group": ["SharedData275a5265"]
+}</script>
+</div>
+</div>
+<div class="col-xs-10">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3164bbf1bbfc9057ec20" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-3164bbf1bbfc9057ec20">{"x":{"visdat":{"1963e22bf689d":["function () ","plotlyVisDat"]},"cur_data":"1963e22bf689d","attrs":{"1963e22bf689d":{"x":{},"y":{},"mode":"lines","error_y":{},"color":{},"linetype":{},"colors":["#b62323","#b41fb4","#e1d33a","#000000","#1b1baa","#24cb24","#1eb3b3"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"linetypes":["solid","dash","dot"],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Time [h]"},"yaxis":{"domain":[0,1],"automargin":true,"title":"OD<sub>600<\/sub>"},"dragmode":"zoom","hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.079122381844623099,0.34745799397853311,0.60889761265941555,0.54573903302074767,0.57727701572455437],"mode":"lines","error_y":{"color":"rgba(182,35,35,1)","array":[0.003647940300271298,0.034894856318299181,0.064810590532736398,0.04765313241582763,0.048060757396395197],"thickness":1,"width":0},"type":"scatter","key":["6","7","8","9","10"],"set":"SharedData275a5265","name":"B<br />RFP","line":{"color":"rgba(182,35,35,1)","dash":"dash"},"marker":{"color":"rgba(182,35,35,1)","line":{"color":"rgba(182,35,35,1)"}},"textfont":{"color":"rgba(182,35,35,1)"},"error_x":{"color":"rgba(182,35,35,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0010000000000000009,0.65265833333333301,0.66206666666666703,0.44204999999999994,0.61577499999999996],"mode":"lines","error_y":{"color":"rgba(182,35,35,1)","array":[0.00041140345039336515,0.012398073469819125,0.028779075649432013,0.014908612767320421,0.020505768974288664],"thickness":1,"width":0},"type":"scatter","key":["1","2","3","4","5"],"set":"SharedData275a5265","name":"B<br />Total","line":{"color":"rgba(182,35,35,1)","dash":"solid"},"marker":{"color":"rgba(182,35,35,1)","line":{"color":"rgba(182,35,35,1)"}},"textfont":{"color":"rgba(182,35,35,1)"},"error_x":{"color":"rgba(182,35,35,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.079939344796129838,0.11488745937055291,0.087344792673972174,0.070741627072425844,0.075133950356649756],"mode":"lines","error_y":{"color":"rgba(180,31,180,1)","array":[0.0039321775394837132,0.012818322094296595,0.0087927103358694334,0.0099324953251354875,0.011188112321711513],"thickness":1,"width":0},"type":"scatter","key":["16","17","18","19","20"],"set":"SharedData275a5265","name":"BN<br />RFP","line":{"color":"rgba(180,31,180,1)","dash":"dash"},"marker":{"color":"rgba(180,31,180,1)","line":{"color":"rgba(180,31,180,1)"}},"textfont":{"color":"rgba(180,31,180,1)"},"error_x":{"color":"rgba(180,31,180,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0020000000000000018,1.520883333333336,1.3239999999999998,1.3602250000000002,1.3717250000000032],"mode":"lines","error_y":{"color":"rgba(180,31,180,1)","array":[0.00043237872483843897,0.0013929842262915956,0.0021483746197257314,0.0019622915966548918,0.0016385556116994336],"thickness":1,"width":0},"type":"scatter","key":["11","12","13","14","15"],"set":"SharedData275a5265","name":"BN<br />Total","line":{"color":"rgba(180,31,180,1)","dash":"solid"},"marker":{"color":"rgba(180,31,180,1)","line":{"color":"rgba(180,31,180,1)"}},"textfont":{"color":"rgba(180,31,180,1)"},"error_x":{"color":"rgba(180,31,180,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.089425436187009572,1.4508003683915198,1.4535855435219878,1.4707945027079652,1.3791171179667403],"mode":"lines","error_y":{"color":"rgba(225,211,58,1)","array":[0.0039569303733826312,0.0068195231845523162,0.0053020216032008049,0.006292493925144446,0.0070446801871620768],"thickness":1,"width":0},"type":"scatter","key":["31","32","33","34","35"],"set":"SharedData275a5265","name":"BP<br />GFP","line":{"color":"rgba(225,211,58,1)","dash":"dot"},"marker":{"color":"rgba(225,211,58,1)","line":{"color":"rgba(225,211,58,1)"}},"textfont":{"color":"rgba(225,211,58,1)"},"error_x":{"color":"rgba(225,211,58,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.080474042458211242,0.1058848030257198,0.08643144645290593,0.081389683519029102,0.083101633973591105],"mode":"lines","error_y":{"color":"rgba(225,211,58,1)","array":[0.00038609582220247172,0.00064776298210371982,0.00064546737328488861,0.0017506188670717521,0.0025642356076861742],"thickness":1,"width":0},"type":"scatter","key":["26","27","28","29","30"],"set":"SharedData275a5265","name":"BP<br />RFP","line":{"color":"rgba(225,211,58,1)","dash":"dash"},"marker":{"color":"rgba(225,211,58,1)","line":{"color":"rgba(225,211,58,1)"}},"textfont":{"color":"rgba(225,211,58,1)"},"error_x":{"color":"rgba(225,211,58,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0010010000000000019,1.3916843333333289,1.2651593333333331,1.3002010000000028,1.224992666666666],"mode":"lines","error_y":{"color":"rgba(225,211,58,1)","array":[0.0005556496097181891,0.01625888525067988,0.02715529230761228,0.0324796681893081,0.022862486771444292],"thickness":1,"width":0},"type":"scatter","key":["21","22","23","24","25"],"set":"SharedData275a5265","name":"BP<br />Total","line":{"color":"rgba(225,211,58,1)","dash":"solid"},"marker":{"color":"rgba(225,211,58,1)","line":{"color":"rgba(225,211,58,1)"}},"textfont":{"color":"rgba(225,211,58,1)"},"error_x":{"color":"rgba(225,211,58,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.089153142529003249,1.2621553221249533,1.0804887733221318,1.1591816404858757,1.1323101463500778],"mode":"lines","error_y":{"color":"rgba(0,0,0,1)","array":[0.0048336565983850277,0.0064870023504658607,0.010652670149456922,0.018784796668012787,0.012643572198128682],"thickness":1,"width":0},"type":"scatter","key":["46","47","48","49","50"],"set":"SharedData275a5265","name":"BPN<br />GFP","line":{"color":"rgba(0,0,0,1)","dash":"dot"},"marker":{"color":"rgba(0,0,0,1)","line":{"color":"rgba(0,0,0,1)"}},"textfont":{"color":"rgba(0,0,0,1)"},"error_x":{"color":"rgba(0,0,0,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.08092842072899302,0.12978785387654335,0.10300018945818092,0.090731976147072749,0.096696264661021686],"mode":"lines","error_y":{"color":"rgba(0,0,0,1)","array":[0.00043617708866731166,0.0010779210994341401,0.0011150360344395636,0.0019837330959373979,0.00051774776903087245],"thickness":1,"width":0},"type":"scatter","key":["41","42","43","44","45"],"set":"SharedData275a5265","name":"BPN<br />RFP","line":{"color":"rgba(0,0,0,1)","dash":"dash"},"marker":{"color":"rgba(0,0,0,1)","line":{"color":"rgba(0,0,0,1)"}},"textfont":{"color":"rgba(0,0,0,1)"},"error_x":{"color":"rgba(0,0,0,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0020010000000000028,1.571625999999996,1.4173926666666701,1.4283926666666702,1.377917666666663],"mode":"lines","error_y":{"color":"rgba(0,0,0,1)","array":[0.00056495433055550322,0.020476999007167564,0.042687308919119947,0.05383522510479756,0.044251489718389304],"thickness":1,"width":0},"type":"scatter","key":["36","37","38","39","40"],"set":"SharedData275a5265","name":"BPN<br />Total","line":{"color":"rgba(0,0,0,1)","dash":"solid"},"marker":{"color":"rgba(0,0,0,1)","line":{"color":"rgba(0,0,0,1)"}},"textfont":{"color":"rgba(0,0,0,1)"},"error_x":{"color":"rgba(0,0,0,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0010000000000000009,1.4468999999999959,1.2330416666666699,1.34144166666667,1.3431500000000032],"mode":"lines","error_y":{"color":"rgba(27,27,170,1)","array":[0.0040598520896578255,0.0094414456766242355,0.016992241062118024,0.011905555054747146,0.012782685871162177],"thickness":1,"width":0},"type":"scatter","key":["51","52","53","54","55"],"set":"SharedData275a5265","name":"N<br />Total","line":{"color":"rgba(27,27,170,1)","dash":"solid"},"marker":{"color":"rgba(27,27,170,1)","line":{"color":"rgba(27,27,170,1)"}},"textfont":{"color":"rgba(27,27,170,1)"},"error_x":{"color":"rgba(27,27,170,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.089160922347804025,1.4075212364061658,1.4189731296800221,1.3550074595050041,1.3065936471115298],"mode":"lines","error_y":{"color":"rgba(36,203,36,1)","array":[0.0052930963232184491,0.0070234972690881694,0.0064332464863034204,0.0075796594497205098,0.0058213746467460602],"thickness":1,"width":0},"type":"scatter","key":["61","62","63","64","65"],"set":"SharedData275a5265","name":"P<br />GFP","line":{"color":"rgba(36,203,36,1)","dash":"dot"},"marker":{"color":"rgba(36,203,36,1)","line":{"color":"rgba(36,203,36,1)"}},"textfont":{"color":"rgba(36,203,36,1)"},"error_x":{"color":"rgba(36,203,36,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[1.0000000000010001e-06,1.5017259999999959,1.3339259999999999,1.3566176666666698,1.295792666666663],"mode":"lines","error_y":{"color":"rgba(36,203,36,1)","array":[0.00073039952884554793,0.02227449916383499,0.029713837634318695,0.036718522731158464,0.01575669592362863],"thickness":1,"width":0},"type":"scatter","key":["56","57","58","59","60"],"set":"SharedData275a5265","name":"P<br />Total","line":{"color":"rgba(36,203,36,1)","dash":"solid"},"marker":{"color":"rgba(36,203,36,1)","line":{"color":"rgba(36,203,36,1)"}},"textfont":{"color":"rgba(36,203,36,1)"},"error_x":{"color":"rgba(36,203,36,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.088826390139396014,1.4879879022563487,1.2469846754646179,1.1973027526067157,1.1453569024779664],"mode":"lines","error_y":{"color":"rgba(30,179,179,1)","array":[0.004092311558140326,0.0086232753362775489,0.0044434287823070136,0.0087265511920271675,0.0092960493808342554],"thickness":1,"width":0},"type":"scatter","key":["71","72","73","74","75"],"set":"SharedData275a5265","name":"PN<br />GFP","line":{"color":"rgba(30,179,179,1)","dash":"dot"},"marker":{"color":"rgba(30,179,179,1)","line":{"color":"rgba(30,179,179,1)"}},"textfont":{"color":"rgba(30,179,179,1)"},"error_x":{"color":"rgba(30,179,179,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null},{"x":[0,50.4166666666667,98.533333333333303,143.80000000000001,186.19999999999999],"y":[0.0010010000000000019,1.5191343333333289,1.4235176666666631,1.4272010000000028,1.3853676666666661],"mode":"lines","error_y":{"color":"rgba(30,179,179,1)","array":[0.00062762806285557955,0.01704705441449466,0.029946616051720883,0.048973949291572352,0.027242006486572816],"thickness":1,"width":0},"type":"scatter","key":["66","67","68","69","70"],"set":"SharedData275a5265","name":"PN<br />Total","line":{"color":"rgba(30,179,179,1)","dash":"solid"},"marker":{"color":"rgba(30,179,179,1)","line":{"color":"rgba(30,179,179,1)"}},"textfont":{"color":"rgba(30,179,179,1)"},"error_x":{"color":"rgba(30,179,179,1)"},"xaxis":"x","yaxis":"y","_isNestedKey":false,"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0,"ctGroups":["SharedData275a5265"]},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<p>Total OD600 and derived RFP/GFP contributions per condition. Data was noise/autofluorescence corrected using a media-only negative control. Dataset was shifted to match initial measured OD to calculated inoculation frequency.</p>
+</div>
+</div>
 </section><section id="lotka-volterra-modeling-of-complex-community-as-three-species-co-culture" class="level1">
 <h1>Lotka Volterra modeling of complex community as three species co-culture</h1>
 <ul class="task-list">

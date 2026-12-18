@@ -924,6 +924,7 @@ ggplot(noise_rem_exp013_post, aes(x = time, y = mean_G, colour = condition)) +
 
 ## OD$_{600}$ vs. fluorescence linear regression (from pre + post exp013 data)
 
+### Free y-intercept
 ```{r OD-vs-fluo-regression-calc_2}
 #| echo: true
 
@@ -943,11 +944,12 @@ fit_Bs <- lm(mean_OD ~ mean_R, data = Bs_lm_df)
 fit_Pp <- lm(mean_OD ~ mean_G, data = Pp_lm_df)
 ```
 
-### Free y-intercept
 
 ```{r OD-vs-fluo-lm-free-y}
 #| warning: false
 #| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively.
+#| lightbox:
+#|  group: Bs_logtime
 
 Bs_lm <- ggplot(Bs_lm_df, aes(x = mean_R, y = mean_OD)) +
   geom_point(aes(text = paste0(time))) +
@@ -1121,6 +1123,247 @@ reg_table <- list(B.subtilis = fit_Bs, P.putida = fit_Pp) %>%
 kable(reg_table, digits = 6)
 ```
 
+### Forced y-intercept = 0
+```{r OD-vs-fluo-regression-calc_3}
+#| echo: true
+
+# Linear regressions: OD over fluorescence
+fit_Bs_0 <- lm(mean_OD ~ 0 + mean_R, data = Bs_lm_df)
+fit_Pp_0 <- lm(mean_OD ~ 0 + mean_G, data = Pp_lm_df)
+```
+
+```{r OD-vs-fluo-lm-forced-y}
+#| warning: false
+#| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions with **y-intercept forced through 0**. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively.
+#| lightbox:
+#|  group: Bs_logtime
+
+Bs_lm_0 <- ggplot(Bs_lm_df, aes(x = mean_R, y = mean_OD)) +
+  geom_point(aes(text = paste0(time))) +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbarh(aes(xmin = mean_R - sd_R, xmax = mean_R + sd_R), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ 0 + x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g x\nR² = %.3f", 
+              unname(coef(fit_Bs_0)[1]), summary(fit_Bs_0)$r.squared)) +
+  labs(x = "RFP fluorescence", y = expression(OD[600]), title = expression(italic("B. subtilis"))) +
+  theme_classic()
+
+
+Pp_lm_0 <- ggplot(Pp_lm_df, aes(x = mean_G, y = mean_OD)) +
+  geom_point() +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbar(aes(xmin = mean_G - sd_G, xmax = mean_G + sd_G), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ 0 + x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g x\nR² = %.3f", 
+              unname(coef(fit_Pp_0)[1]), summary(fit_Pp_0)$r.squared)) +
+  labs(x = "GFP fluorescence", y = NULL, title = expression(italic("P. putida"))) +
+  theme_classic()
+
+Bs_lm_0 + Pp_lm_0 +
+  plot_annotation(tag_levels = "A")
+```
+
+```{r tbl-lm_values_3}
+#| tbl-cap: Linear regression results for OD$_{600}$ per fluorescence of *B. subtilis* (RFP) and *P. putdia* (GFP) from experiment depicted in @OD-vs-fluo-lm-forced-y.
+
+reg_table <- list(B.subtilis = fit_Bs_0, P.putida = fit_Pp_0) %>%
+  imap_dfr(function(fit, name) {
+    co <- tidy(fit)
+    gl <- glance(fit)
+    tibble(
+      Model         = name,
+      Intercept     = 0,
+      Intercept_SE  = NA_real_,
+      Slope         = co$estimate[1],
+      Slope_SE      = co$std.error[1],
+      Slope_p_value = co$p.value[1],
+      R2            = gl$r.squared,
+      Residual_SE_in_OD   = gl$sigma,
+      n             = gl$nobs
+    )
+  })
+
+kable(reg_table, digits = 6)
+```
+
+### Substracting M9 noise AND difference from theoretical OD$_{600}$ at t0 (inoculation frequency) before linear regression
+
+$$
+OD_{\text{norm}} = OD_{\text{measured}} -
+(f_{\text{inoculation}} - OD_{t=0})
+$$
+
+```{r t0-fq-norm}
+#| echo: true
+
+# Inoculation frequencies for different conditions
+cond <- c("B", "BN", "N", "BPN", "BP", "PN", "P")
+fq <- c(0.001, 0.002, 0.001, 0.002001, 0.001001, 0.001001, 0.000001)
+t0_fq <- data.frame(condition = cond, inoculation_frequency = fq)
+
+# Shift dataset by subtracting difference between minimum OD at t0 and calculated inoculation frequency for each condition 
+exp013_pre.norm <- noise_rem_exp013_pre %>%
+  left_join(t0_fq, by = c("condition" = "condition")) %>%
+  group_by(condition) %>%
+  mutate(
+    t0_measured = min(mean_OD[time == 0], na.rm = TRUE),
+    correction = inoculation_frequency - t0_measured,
+    mean_OD = mean_OD + correction
+  ) %>%
+  ungroup()
+
+exp013_post.norm <- noise_rem_exp013_post %>%
+  left_join(t0_fq, by = c("condition" = "condition")) %>%
+  group_by(condition) %>%
+  mutate(
+    t0_measured = min(mean_OD[time == 0], na.rm = TRUE),
+    correction = inoculation_frequency - t0_measured,
+    mean_OD = mean_OD + correction
+  ) %>%
+  ungroup()
+
+# Combine pre and post dilution datasets
+combined.norm <- bind_rows(
+  pre  = exp013_pre.norm,
+  post = exp013_post.norm,
+  .id  = "measurement"
+)
+
+# Select stationary phase time points
+Bs_lm_df_norm <- combined.norm %>% filter(condition == "B", between(time, 60, 200))
+Pp_lm_df_norm <- combined.norm %>% filter(condition == "P", between(time, 10, 200))
+```
+
+::: {.panel-tabset}
+### Force intercept = 0
+
+```{r OD-vs-fluo-regression-calc_4}
+#| echo: true
+
+# Linear regressions: OD over fluorescence
+fitBs0_norm <- lm(mean_OD ~ 0 + mean_R, data = Bs_lm_df_norm)
+fitPp0_norm <- lm(mean_OD ~ 0 + mean_G, data = Pp_lm_df_norm)
+```
+
+```{r OD-vs-fluo-lm-0-norm}
+#| warning: false
+#| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions with **y-intercept forced through 0**. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD$_{600}$ at t0)
+#| lightbox:
+#|  group: Bs_logtime
+
+Bslm0_norm <- ggplot(Bs_lm_df_norm, aes(x = mean_R, y = mean_OD)) +
+  geom_point(aes(text = paste0(time))) +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbarh(aes(xmin = mean_R - sd_R, xmax = mean_R + sd_R), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ 0 + x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g x\nR² = %.3f", 
+              unname(coef(fit_Bs_0)[1]), summary(fit_Bs_0)$r.squared)) +
+  labs(x = "RFP fluorescence", y = expression(OD[600]), title = expression(italic("B. subtilis"))) +
+  theme_classic()
+
+
+Pplm0_norm <- ggplot(Pp_lm_df_norm, aes(x = mean_G, y = mean_OD)) +
+  geom_point() +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbar(aes(xmin = mean_G - sd_G, xmax = mean_G + sd_G), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ 0 + x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g x\nR² = %.3f", 
+              unname(coef(fit_Pp_0)[1]), summary(fit_Pp_0)$r.squared)) +
+  labs(x = "GFP fluorescence", y = NULL, title = expression(italic("P. putida"))) +
+  theme_classic()
+
+Bslm0_norm + Pplm0_norm +
+  plot_annotation(tag_levels = "A")
+```
+
+### Free intercept
+
+```{r OD-vs-fluo-regression-calc_5}
+#| echo: true
+
+# Linear regressions: OD over fluorescence
+fitBs_norm <- lm(mean_OD ~ mean_R, data = Bs_lm_df_norm)
+fitPp_norm <- lm(mean_OD ~ mean_G, data = Pp_lm_df_norm)
+```
+
+
+```{r OD-vs-fluo-lm-free-y-norm}
+#| warning: false
+#| fig-cap: Linear correlation of OD$_{600}$ over fluorescence intensity (GFP, RFP) during $log$-phase growth in a monoculture batch experiment for **(A)** *B. subtilis* and **(C)** *P. putida* under well-mixed conditions. Time series growth data for the respective datapoints is shown in panels **(C)** and **(D)**. Inoculation frequencies were OD$_{600}$ = $10^{-3}$ for *B. subtilis* and $10^{-6}$ for *P. putida*, respectively. Data was corrected for background noise/autofluorescence (M9 control) and difference between measured and calculated inoculation frequency was substracted (OD$_{600}$ at t0). **Free y-intercept.**
+#| lightbox:
+#|  group: Bs_logtime
+
+Bslm_norm <- ggplot(Bs_lm_df_norm, aes(x = mean_R, y = mean_OD)) +
+  geom_point(aes(text = paste0(time))) +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbarh(aes(xmin = mean_R - sd_R, xmax = mean_R + sd_R), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g + %.3g x\nR² = %.3f", 
+              unname(coef(fitBs_norm)[1]), coef(fitBs_norm)[2], summary(fitBs_norm)$r.squared)) +
+  labs(x = "RFP fluorescence", y = expression(OD[600]), title = expression(italic("B. subtilis"))) +
+  theme_classic()
+
+
+Pplm_norm <- ggplot(Pp_lm_df_norm, aes(x = mean_G, y = mean_OD)) +
+  geom_point() +
+  geom_errorbar(aes(ymin = mean_OD - sd_OD, ymax = mean_OD + sd_OD), width = 0) +
+  geom_errorbar(aes(xmin = mean_G - sd_G, xmax = mean_G + sd_G), height = 0) +
+  geom_smooth(method = "lm", formula = y ~ x, se = TRUE, fullrange = TRUE) +
+  annotate("text", 
+            x = -Inf, y = Inf, 
+            hjust = -0.1, vjust = 1.5, 
+            label = sprintf("y = %.3g + %.3g x\nR² = %.3f", 
+              unname(coef(fitPp_norm)[1]), coef(fitPp_norm)[2], summary(fitPp_norm)$r.squared)) +
+  labs(x = "GFP fluorescence", y = NULL, title = expression(italic("P. putida"))) +
+  theme_classic()
+
+Bslm_norm + Pplm_norm +
+  plot_annotation(tag_levels = "A")
+```
+
+:::
+
+```{r tbl-lm_values_4}
+#| tbl-cap: Linear regression results for OD$_{600}$ per fluorescence of *B. subtilis* (RFP) and *P. putdia* (GFP) from experiment depicted in @OD-vs-fluo-lm-0-norm.
+
+reg_table <- list(B.subtilis = fitBs0_norm, P.putida = fitPp0_norm) %>%
+  imap_dfr(function(fit, name) {
+    co <- tidy(fit)
+    gl <- glance(fit)
+    tibble(
+      Model         = name,
+      Intercept     = 0,
+      Intercept_SE  = NA_real_,
+      Slope         = co$estimate[1],
+      Slope_SE      = co$std.error[1],
+      Slope_p_value = co$p.value[1],
+      R2            = gl$r.squared,
+      Residual_SE_in_OD   = gl$sigma,
+      n             = gl$nobs
+    )
+  })
+
+kable(reg_table, digits = 6)
+```
+
+
+
+
 ## Calculate contributing OD from fluorescence regression
 
 ```{r}
@@ -1158,7 +1401,6 @@ co_cul_exp013 <- noise_rem_exp013_pre %>%
 # where sigma is the residual SE, n the number of calibration points, and Sxx the sum of squared deviations of the calibration x values.
 # Consequences: 
 # se.fit is smallest at the mean of the calibration fluorescence and grows as you move away from it, so it is large for extrapolated values.At x = mean(x_cal), se.fit equals sigma / sqrt(n), which is not the slope SE. Slope SE (sigma / sqrt(Sxx)) only describes the slope, so it can't replace se.fit for predictions.
-
 
 ```
 
@@ -1388,17 +1630,173 @@ bscols(
 )
 ```
 
+## M9 noise corr. (+ independent error addition) -> inoculation frequency corr. -> regression calc. (free y-intercept) -> Fluorescence to OD contribution (combined error form fluo measurement & linear regression)
 
-- [ ] Use data from exp012 stationary phase before AND after dilution for linear regression
+```{r}
+#| echo: true
 
-- [ ] Force intercept through 0
+slope_R <- coef(fitBs_norm)[["mean_R"]]
+slope_G <- coef(fitPp_norm)[["mean_G"]]
 
-- [ ] Apply M9 substraction before calculating regression curve (if at all)
+co_cul_exp013 <- exp013_pre.norm %>% 
+  filter(condition %in% c("BN", "BPN", "BP", "PN", "B", "P")) %>%
+  mutate(
+    OD_RFP_derived = predict(fitBs_norm, newdata = data.frame(mean_R = mean_R)),
+    OD_GFP_derived = predict(fitPp_norm, newdata = data.frame(mean_G = mean_G)),
+    OD_total       = mean_OD,
 
-- [ ] Alternatively substract difference between measured OD at t0 from calculated OD t0 (inoculation frequency) from all values
+    # calibration uncertainty (from the regression)
+    OD_RFP_cal_se = predict(fitBs_norm, newdata = data.frame(mean_R = mean_R), se.fit = TRUE)$se.fit,
+    OD_GFP_cal_se = predict(fitPp_norm, newdata = data.frame(mean_G = mean_G), se.fit = TRUE)$se.fit,
 
-- [ ] Try both t0 and 
+    # measurement uncertainty, propagated through the slope
+    OD_RFP_meas_se = abs(slope_R) * se_R,
+    OD_GFP_meas_se = abs(slope_G) * se_G, 
 
+    # combined
+    OD_RFP_se = sqrt(OD_RFP_meas_se^2 + OD_RFP_cal_se^2),
+    OD_GFP_se = sqrt(OD_GFP_meas_se^2 + OD_GFP_cal_se^2)
+  )
+```
+
+```{r interact-od_2}
+#| fig-cap: Total OD600 and derived RFP/GFP contributions per condition. Data was noise/autofluorescence corrected using a media-only negative control. Dataset was shifted to match initial measured OD to calculated inoculation frequency. 
+#| warning: false
+
+# 1. Bring all three curves into one long table
+pick <- function(df, type, y, err) {
+  df %>%
+    ungroup() %>%
+    transmute(time, condition = as.character(condition),
+              type = type, value = {{ y }}, se = {{ err }})
+}
+
+od <- bind_rows(
+  pick(exp013_pre.norm, "Total", mean_OD, se_OD),
+  pick(filter(co_cul_exp013, condition %in% c("BN", "BP", "BPN", "B")),
+       "RFP", OD_RFP_derived, OD_RFP_meas_se),
+  pick(filter(co_cul_exp013, condition %in% c("BPN", "BP", "PN", "P")),
+       "GFP", OD_GFP_derived, OD_GFP_meas_se)
+) %>%
+  mutate(type = factor(type, levels = c("Total", "RFP", "GFP"))) %>%
+  arrange(condition, type, time)
+
+# 2. Reuse the colours from your scale_col_cond
+built <- ggplot_build(
+  ggplot(od, aes(time, value, colour = condition)) + geom_point() + scale_col_cond
+)
+pal <- setNames(built$data[[1]]$colour, od$condition)
+pal <- pal[!duplicated(names(pal))]
+
+# 3. Shared data, plot and checkboxes
+sd <- SharedData$new(od)
+
+p <- plot_ly(
+  sd,
+  x = ~time, y = ~value,
+  color = ~condition, colors = pal,
+  linetype = ~type, linetypes = c(Total = "solid", RFP = "dash", GFP = "dot"),
+  type = "scatter", mode = "lines",
+  error_y = ~list(array = se, thickness = 1, width = 0)
+) %>%
+  layout(
+    xaxis = list(title = "Time [h]"),
+    yaxis = list(title = "OD<sub>600</sub>")
+  )
+
+bscols(
+  widths = c(2, 10),
+  list(
+    filter_checkbox("od_cond", "Condition", sd, ~condition),
+    filter_checkbox("od_type", "OD type", sd, ~type)
+  ),
+  p
+)
+```
+
+## M9 noise corr. (+ independent error addition) -> inoculation frequency corr. -> regression calc. (fixed y-intercept) -> Fluorescence to OD contribution (combined error form fluo measurement & linear regression)
+
+```{r}
+#| echo: true
+
+slope_R <- coef(fitBs0_norm)[["mean_R"]]
+slope_G <- coef(fitPp0_norm)[["mean_G"]]
+
+co_cul_exp013 <- exp013_pre.norm %>% 
+  filter(condition %in% c("BN", "BPN", "BP", "PN", "B", "P")) %>%
+  mutate(
+    OD_RFP_derived = predict(fitBs_norm, newdata = data.frame(mean_R = mean_R)),
+    OD_GFP_derived = predict(fitPp_norm, newdata = data.frame(mean_G = mean_G)),
+    OD_total       = mean_OD,
+
+    # calibration uncertainty (from the regression)
+    OD_RFP_cal_se = predict(fitBs_norm, newdata = data.frame(mean_R = mean_R), se.fit = TRUE)$se.fit,
+    OD_GFP_cal_se = predict(fitPp_norm, newdata = data.frame(mean_G = mean_G), se.fit = TRUE)$se.fit,
+
+    # measurement uncertainty, propagated through the slope
+    OD_RFP_meas_se = abs(slope_R) * se_R,
+    OD_GFP_meas_se = abs(slope_G) * se_G, 
+
+    # combined
+    OD_RFP_se = sqrt(OD_RFP_meas_se^2 + OD_RFP_cal_se^2),
+    OD_GFP_se = sqrt(OD_GFP_meas_se^2 + OD_GFP_cal_se^2)
+  )
+```
+
+```{r interact-od_2}
+#| fig-cap: Total OD600 and derived RFP/GFP contributions per condition. Data was noise/autofluorescence corrected using a media-only negative control. Dataset was shifted to match initial measured OD to calculated inoculation frequency. 
+#| warning: false
+
+# 1. Bring all three curves into one long table
+pick <- function(df, type, y, err) {
+  df %>%
+    ungroup() %>%
+    transmute(time, condition = as.character(condition),
+              type = type, value = {{ y }}, se = {{ err }})
+}
+
+od <- bind_rows(
+  pick(exp013_pre.norm, "Total", mean_OD, se_OD),
+  pick(filter(co_cul_exp013, condition %in% c("BN", "BP", "BPN", "B")),
+       "RFP", OD_RFP_derived, OD_RFP_meas_se),
+  pick(filter(co_cul_exp013, condition %in% c("BPN", "BP", "PN", "P")),
+       "GFP", OD_GFP_derived, OD_GFP_meas_se)
+) %>%
+  mutate(type = factor(type, levels = c("Total", "RFP", "GFP"))) %>%
+  arrange(condition, type, time)
+
+# 2. Reuse the colours from your scale_col_cond
+built <- ggplot_build(
+  ggplot(od, aes(time, value, colour = condition)) + geom_point() + scale_col_cond
+)
+pal <- setNames(built$data[[1]]$colour, od$condition)
+pal <- pal[!duplicated(names(pal))]
+
+# 3. Shared data, plot and checkboxes
+sd <- SharedData$new(od)
+
+p <- plot_ly(
+  sd,
+  x = ~time, y = ~value,
+  color = ~condition, colors = pal,
+  linetype = ~type, linetypes = c(Total = "solid", RFP = "dash", GFP = "dot"),
+  type = "scatter", mode = "lines",
+  error_y = ~list(array = se, thickness = 1, width = 0)
+) %>%
+  layout(
+    xaxis = list(title = "Time [h]"),
+    yaxis = list(title = "OD<sub>600</sub>")
+  )
+
+bscols(
+  widths = c(2, 10),
+  list(
+    filter_checkbox("od_cond", "Condition", sd, ~condition),
+    filter_checkbox("od_type", "OD type", sd, ~type)
+  ),
+  p
+)
+```
 
 # Lotka Volterra modeling of complex community as three species co-culture
 

@@ -11,20 +11,37 @@ Three independent Fiji/ImageJ macros for processing fluorescence TIFFs of microf
 
 No extra plugin is needed. Alignment is implemented inside the macro (rigid rotation + translation).
 
-## Data layout
+## Data layout and file naming
+
+The input folder (`--input`) is the base directory. All TIFF files anywhere in its sub‑folder hierarchy (except the `aligned/` and `bg_subtracted/` directories) are processed. The script creates `aligned/` and `bg_subtracted/` sub‑folders that mirror the relative path of each raw TIFF file, so the output hierarchy mirrors the input hierarchy.
 
 ```
 012-t3/                      ← --input  (012 = experiment, t3 = time point)
-├── anyname/                 ← sub-folders: free naming, any depth
-│   ├── 7_ch00.tif           ← 7 = chip/condition, ch00 = channel
+├── anyname/                 ← raw TIFFs: free naming, any depth
+│   ├── 7_ch00.tif
 │   └── 7_ch01.tif
-├── aligned/                 ← step 1 output (same sub-folder tree)
+├── aligned/anyname/         ← step 1 output (mirrors input tree)
+│   ├── 7_ch00.tif
 │   └── reference_line.roi
-├── bg_subtracted/           ← step 2 output (same sub-folder tree)
+├── bg_subtracted/anyname/   ← step 2 output (mirrors input tree)
+│   └── 7_ch00.tif
 ├── results.csv              ← step 3 output
 └── realign.txt              ← files flagged in step 3 (optional)
 ```
-All TIFFs below `--input` are found recursively; `aligned/` and `bg_subtracted/` are ignored when scanning the raw data.
+
+File names must follow the convention:
+`<experiment>-t<timepoint>_TileScan<no>_<chip>_ch<channel>.tif`
+- `<experiment>` – e.g., `012`
+- `t<timepoint>` – e.g., `t1`
+- `TileScan<no>` – e.g., `TileScan 6` or `TileScan6`
+- `<chip>` – any text without an underscore (e.g., `19`, `B`, `PB`)
+- `ch<channel>` – e.g., `ch01`
+
+Example file name: `012-t1_TileScan 6_19_ch01.tif` → Experiment=012, Timepoint=1, TileScan=6, Chip=19, Channel=01.
+
+Folder names are free and can be any depth; only the file names are parsed for metadata. Channel sets are files that differ only by the `_chXX` suffix (e.g., `7_ch00.tif` and `7_ch01.tif` belong to the same set).
+
+All TIFF files below `--input` are found recursively; files located inside `aligned/` or `bg_subtracted/` are ignored when scanning the raw data.
 
 ## Usage
 
