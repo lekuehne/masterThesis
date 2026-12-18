@@ -4,7 +4,7 @@
 .httr-oauth
 .DS_Store
 .quarto
-.vdoc.*.r
+.vdoc.*
 
 /.quarto/
 **/*.quarto_ipynb
